@@ -133,7 +133,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             cloud_clients[client_key] = None
             return None
         session = async_get_clientsession(hass)
-        client = MeijuCloud("Meiju Cloud", session, account, password)
+        # Persist session so a restart reuses the valid token (no password login push).
+        session_file = hass.config.path(
+            ".storage", DOMAIN, f"session_{account}.json"
+        )
+        client = MeijuCloud(
+            "Meiju Cloud", session, account, password, session_file=session_file
+        )
         try:
             if await client.login():
                 _LOGGER.info("cloud login ok: cloud=%s", cloud_kind)
@@ -397,7 +403,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
             import asyncio
             cloud_stats_coordinator = None
-            if stats_supported and cloud_client is not None:
+            if stats_supported and cloud_client is not None and _cloud_stats_interval(entry) > 0:
                 cloud_stats_coordinator = MideaCloudStatsCoordinator(
                     hass,
                     cloud_client,

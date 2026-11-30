@@ -39,7 +39,7 @@
           "scan_address": "[1] 输入路由器地址（如 192.168.1.1）扫描整个网段\n[2] 输入设备 IP 扫描指定设备\n[3] 输入「auto」自动检测（默认）",
           "scan_mode": "说明：广播模式下，若多次出现搜索出的设备列表显示不全，请尝试使用单播模式 (该模式下扫描时间可能会延长，需耐心等待)。"
         },
-        "description": "使用美的美居 App 的账号密码登录，下载必要的云端资源，再按 ☁️Cloud V2 → 🖥️Lan → ☁️Cloud V1 的优先级探测每台设备的可用接入方式。",
+        "description": "使用美的美居 App 的账号密码登录，下载必要的云端资源，再按 🖥️Lan → ☁️Cloud V1 → ☁️Cloud V2 的优先级探测每台设备的可用接入方式。",
         "title": "混合模式添加设备"
       },
       "discover": {
@@ -152,11 +152,11 @@
         "data": {
           "devices": "设备"
         },
-        "description": "选择要添加的设备，图标表示连接方式（🖥️Lan → 局域网 / ☁️Cloud V2 → 云端 v2 / ☁️Cloud V1 → 云端 v1）。{pending_notice}{unsupported_list}",
+        "description": "选择要添加的设备，图标表示连接方式（🖥️Lan → 局域网 / ☁️Cloud V2 → 云端 v2 / ☁️Cloud V1 → 云端 v1）。{pending_notice}{unsupported_list}{already_added_notice}",
         "title": "选择设备"
       },
       "user": {
-        "description": "请选择添加设备的方式。局域网模式仅本地直连；混合模式按 ☁️Cloud V2 → 🖥️Lan → ☁️Cloud V1 的优先级探测：",
+        "description": "请选择添加设备的方式。局域网模式仅本地直连；混合模式按 🖥️Lan → ☁️Cloud V1 → ☁️Cloud V2 的优先级探测：",
         "menu_options": {
           "auto_add_device": "☁️ 混合模式（云端 + 局域网自动探测）",
           "local_add_device": "🖥️ 局域网模式（仅本地直连，不探测云端）",
@@ -236,6 +236,9 @@
       },
       "feedback": {
         "name": "燃烧状态"
+      },
+      "feeding_protection_status": {
+        "name": "喂食保护状态"
       },
       "filter": {
         "name": "制水状态"
@@ -439,7 +442,8 @@
               "heating": "取暖",
               "soft_wind": "柔风感",
               "ventilation": "换气",
-              "ventilation_blowing": "换气+吹风"
+              "ventilation_blowing": "换气+吹风",
+              "ventilation_heating": "换气+取暖"
             }
           },
           "swing_mode": {
@@ -2190,6 +2194,23 @@
           "mode_1": "自动模式1",
           "mode_2": "自动模式2",
           "off": "关闭"
+        }
+      },
+      "purifier_wind_speed": {
+        "name": "风速",
+        "state": {
+          "high": "高",
+          "low": "低",
+          "middle": "中"
+        }
+      },
+      "purifier_work_mode": {
+        "name": "工作模式",
+        "state": {
+          "air_dry": "风干",
+          "hosting": "智能托管",
+          "manual": "手动",
+          "sleep": "睡眠"
         }
       },
       "quantified_water_volume": {
@@ -4335,7 +4356,7 @@
           "scan_address": "[1] 输入路由器地址扫描整个网段\n[2] 输入设备 IP 扫描指定设备\n[3] 输入「auto」自动检测（默认）",
           "scan_mode": "说明：广播模式下，若多次出现搜索出的设备列表显示不全，请尝试使用单播模式 (该模式下扫描时间可能会延长，需耐心等待)。"
         },
-        "description": "扫描局域网，并按 ☁️Cloud V2 → 🖥️Lan → ☁️Cloud V1 的优先级探测每台设备的可用接入方式；已添加的设备将自动过滤。",
+        "description": "扫描局域网，并按 🖥️Lan → ☁️Cloud V1 → ☁️Cloud V2 的优先级探测每台设备的可用接入方式；已添加的设备将自动过滤。",
         "title": "混合模式添加设备"
       },
       "add_device_local": {
@@ -4382,13 +4403,14 @@
       "configure_cloud_stats": {
         "data": {
           "cloud_stats_interval": "云统计轮询频率",
+          "option_disabled": "关闭",
           "option_1h": "每 1 小时",
           "option_3h": "每 3 小时",
           "option_6h": "每 6 小时",
           "option_12h": "每 12 小时",
           "option_24h": "每 24 小时"
         },
-        "description": "配置集成多久向美的云查询一次用能统计（昨日/本月/本年用电量）。\n\n💡 间隔越长，云端请求越少，触发美的 App「账号登录提醒」的概率也越低。昨日用电量在过零点后才结算，因此 6 小时及以上通常足够。\n\n当前设置: {current_interval}",
+        "description": "配置集成多久向美的云查询一次用能统计（昨日/本月/本年用电量）。\n\n💡 间隔越长，云端请求越少，触发美的 App「账号登录提醒」的概率也越低。昨日用电量在过零点后才结算，因此 6 小时及以上通常足够。\n\n🚫 选择「关闭」将彻底禁用云统计：不再向云端发起任何统计请求，统计传感器也会被移除。\n\n当前设置: {current_interval}",
         "title": "配置云统计轮询间隔"
       },
       "configure_notifications": {
@@ -4518,7 +4540,7 @@
         "data": {
           "devices": "设备"
         },
-        "description": "选择要添加的设备，图标表示连接方式（🖥️Lan → 局域网 / ☁️Cloud V2 → 云端 v2 / ☁️Cloud V1 → 云端 v1）。{pending_notice}{unsupported_list}",
+        "description": "选择要添加的设备，图标表示连接方式（🖥️Lan → 局域网 / ☁️Cloud V2 → 云端 v2 / ☁️Cloud V1 → 云端 v1）。{pending_notice}{unsupported_list}{already_added_notice}",
         "title": "选择新设备"
       },
       "select_device_option": {

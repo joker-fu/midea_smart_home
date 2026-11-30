@@ -7,18 +7,23 @@ import json
 import logging
 import time
 from datetime import UTC, datetime
+from pathlib import Path
 from secrets import token_hex
 from typing import Any, cast
+from urllib.parse import urlparse
 from uuid import uuid4
 
 from aiohttp import ClientConnectionError, ClientSession, ClientTimeout
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
+
+from ..const import PLUGIN_DEVICE_PATH
 
 from .exceptions import (
     TRANSIENT_CLOUD_ERROR_CODES,
     CloudLoginError,
     ElementMissing,
 )
-from .security import CloudSecurity, MeijuCloudSecurity, MideaAirSecurity
+from .security import CloudSecurity, MeijuCloudSecurity
 
 SN8_MIN_SERIAL_LENGTH = 17
 # Max automatic relogin attempts after a token-invalid response (40002 etc.)
@@ -27,6 +32,11 @@ TOKEN_INVALID_RELOGIN_LIMIT = 3
 # Midea app notify the user about a new signed-in device, so relogin storms must
 # never be allowed to repeat more often than this.
 LOGIN_MIN_INTERVAL = 30
+# Don't restore a session with less than this many seconds left.
+SESSION_RESTORE_MIN_REMAINING = 60
+# Fallback only when the login response omits `mdata.expired` (normally present).
+# The real TTL is whatever the server returns; this value is unconfirmed.
+TOKEN_FALLBACK_TTL = 24 * 3600
 
 from .logger import prefix_logger
 
@@ -53,6 +63,7 @@ def with_cache_buster(data: dict[str, Any]) -> dict[str, Any]:
 
 SUPPORTED_CLOUDS = {
     "Meiju Cloud": {
+        "default": True,
         "class_name": "MeijuCloud",
         "app_id": "900",
         "app_key": "46579c15",
@@ -64,13 +75,6 @@ SUPPORTED_CLOUDS = {
             format(117390035944627627450677220413733956185864939010425, "x"),
         ).decode(),
         "api_url": "https://mp-prod.smartmidea.net/mas/v5/app/proxy?alias=",
-    },
-    "NetHome Plus": {
-        "default": True,
-        "class_name": "MideaAirCloud",
-        "app_id": "1017",
-        "app_key": "3742e9e5842d4ad59c2db887e12449f9",
-        "api_url": "https://mapp.appsmb.com",
     },
 }
 
@@ -93,6 +97,7 @@ class MideaCloud:
         account: str,
         password: str,
         api_url: str,
+        session_file: str | Path | None = None,
     ) -> None:
         self._device_id = CloudSecurity.get_deviceid(account)
         self._session = session
@@ -103,20 +108,89 @@ class MideaCloud:
         self._account = account
         self._password = password
         self._api_url = api_url
+        # On-disk session cache; lets a valid token survive HA restarts.
+        self._session_file: Path | None = Path(session_file) if session_file else None
         self._access_token: str | None = None
         self._uid: str | None = None
         # Numeric IoT user id, used by H5/plugin endpoints that identify the
         # user by this value instead of the (GUID) account uid.
         self._iot_user_id: str | None = None
         self._login_id = ""
+        # Token expiry (epoch ms, 0 = unknown); persisted so the reuse path can log remaining TTL.
+        self._token_expires_at: float = 0.0
         # (code, msg) of the last non-zero cloud response, None on success
         self._last_error: tuple[int, str] | None = None
         # Consecutive automatic relogins triggered by token-invalid responses
         self._token_invalid_retry_count = 0
         # Monotonic timestamp of the last login attempt (rate limiting)
         self._last_login_at = 0.0
+        # Serializes concurrent 40002 relogins so N simultaneous token-invalid
+        # requests trigger at most one password login (each pushes an app alert).
+        self._relogin_lock = asyncio.Lock()
         # Appliance project number reported by the device status
         self._project_no_map: dict[int, str] = {}
+
+    async def _load_stored_session(self) -> dict[str, Any] | None:
+        """Load a persisted session, or None if missing/unreadable/expired."""
+        if self._session_file is None:
+            return None
+        try:
+            raw = await asyncio.to_thread(
+                self._session_file.read_text, encoding="utf-8"
+            )
+        except FileNotFoundError:
+            return None
+        except OSError as e:
+            _LOGGER.debug("persisted session unreadable: %s", e)
+            return None
+        try:
+            session = json.loads(raw)
+        except json.JSONDecodeError as e:
+            _LOGGER.debug("persisted session unreadable: %s", e)
+            return None
+        if not isinstance(session, dict) or not session.get("access_token"):
+            return None
+        try:
+            expires_at = float(session.get("expires_at", 0) or 0)
+        except (TypeError, ValueError):
+            return None
+        if expires_at - time.time() < SESSION_RESTORE_MIN_REMAINING:
+            return None
+        return session
+
+    async def _persist_session(self, session: dict[str, Any]) -> None:
+        """Atomically write the current session to disk (best effort)."""
+        path = self._session_file
+        if path is None:
+            return
+
+        def _write() -> None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(path.suffix + ".tmp")
+            tmp.write_text(json.dumps(session, ensure_ascii=False), encoding="utf-8")
+            tmp.replace(path)
+
+        try:
+            await asyncio.to_thread(_write)
+        except OSError as e:
+            _LOGGER.warning("failed to persist cloud session: %s", e)
+
+    async def _invalidate_persisted_session(self) -> None:
+        """Drop the persisted session after the server rejected the token."""
+        self._token_expires_at = 0.0
+        self._access_token = None
+        path = self._session_file
+        if path is None:
+            return
+
+        def _delete() -> None:
+            if path.exists():
+                path.unlink()
+
+        try:
+            await asyncio.to_thread(_delete)
+        except OSError as e:
+            _LOGGER.debug("failed to delete persisted session: %s", e)
 
     def _make_general_data(self) -> dict[str, Any]:
         return {}
@@ -243,17 +317,25 @@ class MideaCloud:
                     self._token_invalid_retry_count,
                 )
                 return None
-            if not self._relogin_allowed():
-                return None
-            self._token_invalid_retry_count += 1
-            _LOGGER.warning(
-                "token invalid, relogin and retry: endpoint=%s retry_count=%s",
-                endpoint,
-                self._token_invalid_retry_count,
-            )
-            self._access_token = None
+            # Token rejected; drop it so login() won't resurrect it.
+            await self._invalidate_persisted_session()
+            relogged_in = False
             try:
-                if await self.login():
+                async with self._relogin_lock:
+                    # A concurrent relogin may have refreshed the token already;
+                    # if so, skip the password login and just retry the request.
+                    if self._access_token is not None:
+                        relogged_in = True
+                    elif self._relogin_allowed():
+                        self._token_invalid_retry_count += 1
+                        _LOGGER.warning(
+                            "token invalid, relogin and retry: endpoint=%s retry_count=%s",
+                            endpoint,
+                            self._token_invalid_retry_count,
+                        )
+                        self._access_token = None
+                        relogged_in = await self.login()
+                if relogged_in:
                     return await self._api_request(
                         endpoint=endpoint,
                         data=data,
@@ -331,6 +413,7 @@ class MeijuCloud(MideaCloud):
         session: ClientSession,
         account: str,
         password: str,
+        session_file: str | Path | None = None,
     ) -> None:
         cloud_data = cast(dict[str, Any], SUPPORTED_CLOUDS[cloud_name])
         super().__init__(
@@ -345,6 +428,7 @@ class MeijuCloud(MideaCloud):
             account=account,
             password=password,
             api_url=cloud_data["api_url"],
+            session_file=session_file,
         )
         self._home_group_map: dict[int, str] = {}
 
@@ -363,6 +447,34 @@ class MeijuCloud(MideaCloud):
         }
 
     async def login(self) -> bool:
+        # Reuse a persisted, still-valid session to skip the password login
+        # (which is what triggers the app "new device signed in" push).
+        if (session := await self._load_stored_session()) is not None:
+            # The AES key decrypts appliance SNs; if it's missing/unreadable,
+            # drop the file and fall through to a normal login.
+            aes_key_enc = session.get("aes_key")
+            aes_ok = False
+            if aes_key_enc:
+                try:
+                    self._security.set_aes_keys(
+                        self._security.aes_decrypt_with_fixed_key(aes_key_enc),
+                        b"0",
+                    )
+                    aes_ok = True
+                except (ValueError, KeyError):
+                    aes_ok = False
+            if aes_ok:
+                self._access_token = session.get("access_token")
+                self._uid = session.get("uid")
+                self._iot_user_id = session.get("iot_user_id") or None
+                self._token_expires_at = float(session.get("expires_at", 0) or 0)
+                _LOGGER.info(
+                    "reused persisted cloud session: account=%s ttl_remaining=%.0fs",
+                    self._account,
+                    self._token_expires_at - time.time(),
+                )
+                return True
+            await self._invalidate_persisted_session()
         if login_id := await self._get_login_id():
             self._login_id = login_id
             stamp = datetime.now(tz=UTC).strftime("%Y%m%d%H%M%S")
@@ -402,10 +514,29 @@ class MeijuCloud(MideaCloud):
                     or (response["mdata"].get("userInfo") or {}).get("userId")
                     or ""
                 ) or None
+                # mdata.expired is a ms epoch timestamp; fall back if absent.
+                expired_ms = (response.get("mdata") or {}).get("expired")
+                try:
+                    self._token_expires_at = (
+                        float(expired_ms) / 1000.0
+                        if expired_ms
+                        else time.time() + TOKEN_FALLBACK_TTL
+                    )
+                except (TypeError, ValueError):
+                    self._token_expires_at = time.time() + TOKEN_FALLBACK_TTL
                 self._last_login_at = time.monotonic()
                 self._security.set_aes_keys(
                     self._security.aes_decrypt_with_fixed_key(response["key"]),
                     b"0",
+                )
+                await self._persist_session(
+                    {
+                        "access_token": self._access_token,
+                        "uid": self._uid,
+                        "iot_user_id": self._iot_user_id,
+                        "expires_at": self._token_expires_at,
+                        "aes_key": response.get("key"),
+                    }
                 )
                 return True
         # Count failed attempts as well, otherwise a rejected login would be
@@ -453,6 +584,9 @@ class MeijuCloud(MideaCloud):
                             "model": appliance.get("productModel"),
                             "online": appliance.get("onlineStatus") == "1",
                             "category": appliance.get("category", ""),
+                            "smart_product_id": str(
+                                appliance.get("smartProductId") or ""
+                            ),
                             "home_name": home_name,
                             "room_name": room_name,
                         }
@@ -502,6 +636,54 @@ class MeijuCloud(MideaCloud):
             return None
         self._project_no_map[int(appliance_id)] = str(value)
         return str(value)
+
+    async def get_plugin_info(
+        self,
+        appliance_code: int,
+        device_type: int,
+        sn8: str,
+        model_number: str = "0",
+        manufacturer_code: str = "0000",
+        smart_product_id: str = "",
+    ) -> dict[str, Any] | None:
+        """Return the App plugin package entry of a device, or None.
+
+        The App fetches its device UI package from
+        /v1/plugin/update/getPluginV3, one appliance per request; the reply
+        carries the download url and the package title (with its version).
+        """
+        appliance_info = {
+            "appModel": sn8,
+            "appEnterprise": manufacturer_code,
+            "appType": f"0x{device_type:02X}",
+            "applianceCode": str(appliance_code),
+            "smartProductId": str(smart_product_id or ""),
+            "modelNumber": model_number or "0",
+            "versionCode": 0,
+        }
+        response = await self._api_request(
+            endpoint="/v1/plugin/update/getPluginV3",
+            data={
+                "applianceList": json.dumps([appliance_info]),
+                "iotAppId": self._app_id,
+                "match": "1",
+                "clientType": "1",
+                "clientVersion": 201,
+            },
+        )
+        plugins = (response or {}).get("list") or []
+        expected = f"0x{device_type:02X}"
+        for plugin in plugins:
+            if plugin.get("appType") == expected:
+                return plugin
+        if plugins:
+            _LOGGER.debug(
+                "plugin type mismatch: device_id=%s expected=%s returned=%s",
+                appliance_code,
+                expected,
+                [plugin.get("appType") for plugin in plugins],
+            )
+        return None
 
     async def get_cloud_keys(
         self, appliance_id: int, udpid: str | None = None
@@ -643,17 +825,23 @@ class MeijuCloud(MideaCloud):
                     self._token_invalid_retry_count,
                 )
                 return None
-            if not self._relogin_allowed():
-                return None
-            self._token_invalid_retry_count += 1
-            _LOGGER.warning(
-                "thing api token invalid, relogin and retry: endpoint=%s retry_count=%s",
-                endpoint,
-                self._token_invalid_retry_count,
-            )
-            self._access_token = None
+            # Token rejected; drop it so login() won't resurrect it.
+            await self._invalidate_persisted_session()
+            relogged_in = False
             try:
-                if await self.login():
+                async with self._relogin_lock:
+                    if self._access_token is not None:
+                        relogged_in = True
+                    elif self._relogin_allowed():
+                        self._token_invalid_retry_count += 1
+                        _LOGGER.warning(
+                            "thing api token invalid, relogin and retry: endpoint=%s retry_count=%s",
+                            endpoint,
+                            self._token_invalid_retry_count,
+                        )
+                        self._access_token = None
+                        relogged_in = await self.login()
+                if relogged_in:
                     return await self._thing_api_request(
                         endpoint=endpoint,
                         data=data,
@@ -763,19 +951,24 @@ class MeijuCloud(MideaCloud):
                 not _retried_after_login
                 and self._is_token_invalid_response(response)
             ):
-                if (
-                    self._token_invalid_retry_count >= TOKEN_INVALID_RELOGIN_LIMIT
-                    or not self._relogin_allowed()
-                ):
+                if self._token_invalid_retry_count >= TOKEN_INVALID_RELOGIN_LIMIT:
                     return None
-                self._token_invalid_retry_count += 1
-                _LOGGER.warning(
-                    "app plugin token invalid, relogin and retry: alias=%s",
-                    alias,
-                )
-                self._access_token = None
+                # Token rejected; drop it so login() won't resurrect it.
+                await self._invalidate_persisted_session()
+                relogged_in = False
                 try:
-                    if await self.login():
+                    async with self._relogin_lock:
+                        if self._access_token is not None:
+                            relogged_in = True
+                        elif self._relogin_allowed():
+                            self._token_invalid_retry_count += 1
+                            _LOGGER.warning(
+                                "app plugin token invalid, relogin and retry: alias=%s",
+                                alias,
+                            )
+                            self._access_token = None
+                            relogged_in = await self.login()
+                    if relogged_in:
                         return await self.app_plugin_request(
                             alias=alias,
                             data=data,
@@ -928,167 +1121,6 @@ class MeijuCloud(MideaCloud):
         )
         return response is not None
 
-
-class MideaAirCloud(MideaCloud):
-    """Midea Air Cloud."""
-
-    def __init__(
-        self,
-        cloud_name: str,
-        session: ClientSession,
-        account: str,
-        password: str,
-    ) -> None:
-        cloud_data = cast(dict[str, Any], SUPPORTED_CLOUDS[cloud_name])
-        super().__init__(
-            session=session,
-            security=MideaAirSecurity(login_key=cloud_data["app_key"]),
-            app_id=cloud_data["app_id"],
-            app_key=cloud_data["app_key"],
-            account=account,
-            password=password,
-            api_url=cloud_data["api_url"],
-        )
-        self._session_id: str | None = None
-
-    def _make_general_data(self) -> dict[str, Any]:
-        data = {
-            "src": self._app_id,
-            "format": "2",
-            "stamp": datetime.now(tz=UTC).strftime("%Y%m%d%H%M%S"),
-            "deviceId": self._device_id,
-            "reqId": token_hex(16),
-            "clientType": "1",
-            "appId": self._app_id,
-        }
-        if self._session_id is not None:
-            data.update({"sessionId": self._session_id})
-        return data
-
-    async def _api_request(
-        self,
-        endpoint: str,
-        data: dict[str, Any],
-        header: dict[str, Any] | None = None,
-        method: str = "POST",
-    ) -> dict[str, Any] | None:
-        header = header or {}
-        url = self._api_url + endpoint
-        sign = self._security.sign(url, data, "")
-        if method == "GET":
-            # GET endpoints carry no body; append the sign as a query param.
-            sep = "&" if "?" in url else "?"
-            url = f"{url}{sep}sign={sign}"
-            body = None
-        else:
-            data.update({"sign": sign})
-            body = data
-        if self._uid is not None:
-            header.update({"uid": self._uid})
-        if self._access_token is not None:
-            header.update({"accessToken": self._access_token})
-        response: dict = {"errorCode": -1}
-        for attempt in range(3):
-            try:
-                async with self._api_lock:
-                    r = await self._session.request(
-                        method,
-                        url,
-                        headers=header,
-                        data=body,
-                        timeout=ClientTimeout(10),
-                    )
-                    raw = await r.read()
-                    response = json.loads(raw)
-                    code = int(response.get("errorCode", -1))
-                    if code in TRANSIENT_CLOUD_ERROR_CODES and attempt < 2:
-                        _LOGGER.debug(
-                            "transient error, retrying: endpoint=%s code=%s",
-                            endpoint, code,
-                        )
-                        await asyncio.sleep(1.0 * (attempt + 1))
-                        continue
-                    break
-            except (TimeoutError, ClientConnectionError, json.JSONDecodeError) as e:
-                _LOGGER.warning("request failed: endpoint=%s error=%s", endpoint, repr(e))
-        code = int(response.get("errorCode", -1))
-        if code == 0 and "result" in response:
-            self._last_error = None
-            return cast(dict[str, Any], response["result"])
-        if code != -1:
-            msg = str(response.get("msg") or "")
-            self._last_error = (code, msg)
-            _LOGGER.warning(
-                "API error: endpoint=%s code=%s msg=%s", endpoint, code, msg
-            )
-        return None
-
-    async def login(self) -> bool:
-        if login_id := await self._get_login_id():
-            self._login_id = login_id
-            data = self._make_general_data()
-            data.update(
-                {
-                    "loginAccount": self._account,
-                    "password": self._security.encrypt_password(
-                        self._login_id,
-                        self._password,
-                    ),
-                },
-            )
-            if response := await self._api_request(
-                endpoint="/v1/user/login",
-                data=data,
-            ):
-                self._access_token = response["accessToken"]
-                self._uid = response["userId"]
-                self._session_id = response["sessionId"]
-                self._last_login_at = time.monotonic()
-                return True
-        # Count failed attempts as well, otherwise a rejected login would be
-        # retried on every poll and keep triggering app alerts.
-        self._last_login_at = time.monotonic()
-        if self._last_error:
-            raise CloudLoginError(self._last_error[0], self._last_error[1])
-        _LOGGER.warning("login failed: account=%s device_id=%s", self._account, self._device_id)
-        return False
-
-    async def list_appliances(
-        self,
-        home_id: str | None,
-    ) -> dict[int, dict[str, Any]] | None:
-        data = self._make_general_data()
-        if response := await self._api_request(
-            endpoint="/v1/appliance/user/list/get",
-            data=data,
-        ):
-            appliances = {}
-            for appliance in response["list"]:
-                try:
-                    model_number = int(appliance.get("modelNumber", 0))
-                except ValueError:
-                    model_number = 0
-                device_info = {
-                    "name": appliance.get("name"),
-                    "type": int(appliance.get("type"), 16),
-                    "sn": appliance.get("sn"),
-                    "sn8": "",
-                    "model_number": model_number,
-                    "manufacturer_code": appliance.get("enterpriseCode", "0000"),
-                    "model": "",
-                    "online": appliance.get("onlineStatus") == "1",
-                }
-                serial_num = device_info.get("sn")
-                device_info["sn8"] = (
-                    serial_num[9:17]
-                    if (serial_num and len(serial_num) > SN8_MIN_SERIAL_LENGTH)
-                    else ""
-                )
-                device_info["model"] = device_info.get("sn8")
-                appliances[int(appliance["id"])] = device_info
-            return appliances
-        return None
-
 def get_midea_cloud(
     cloud_name: str,
     session: ClientSession,
@@ -1108,6 +1140,31 @@ def get_midea_cloud(
             password=password,
         ),
     )
+
+# Hosts allowed to serve cloud-downloaded Lua scripts. A compromised cloud
+# response could otherwise hand us an attacker-controlled URL; we refuse to
+# fetch Lua from any origin outside this allowlist.
+LUA_DOWNLOAD_ALLOWED_HOSTS = (
+    "smartmidea.net",
+    "midea.com",
+    "midea.cn",
+    "midea-file.oss-cn-hangzhou.aliyuncs.com",
+)
+# Hard cap on downloaded Lua size to prevent memory-exhaustion DoS.
+LUA_DOWNLOAD_MAX_BYTES = 1 * 1024 * 1024
+
+def _is_allowed_lua_url(url: str) -> bool:
+    """Return True only if url is http(s) and its host is in the allowlist."""
+    try:
+        parsed = urlparse(url)
+    except (ValueError, TypeError):
+        return False
+    if parsed.scheme not in ("http", "https"):
+        return False
+    host = (parsed.hostname or "").lower()
+    if not host:
+        return False
+    return any(host == allowed or host.endswith("." + allowed) for allowed in LUA_DOWNLOAD_ALLOWED_HOSTS)
 
 async def download_lua_file(hass, access_token: str, sn: str, device_type: int, mf_code: str, model_number: str = "0") -> tuple[bool, str]:
     """Download and process Lua file from cloud.
@@ -1165,14 +1222,60 @@ async def download_lua_file(hass, access_token: str, sn: str, device_type: int, 
                     if "url" in data_section:
                         lua_url = data_section["url"]
 
-                        # Download Lua file content
+                        # SECURITY: only fetch Lua from allowlisted Midea hosts.
+                        # A compromised cloud response could otherwise point us
+                        # at an attacker-controlled origin.
+                        if not _is_allowed_lua_url(lua_url):
+                            _LOGGER.error(
+                                "lua download rejected: host not in allowlist (device=%s, type=0x%X, url=%s)",
+                                sn, device_type, lua_url,
+                            )
+                            return False, ""
+
+                        # Download Lua file content with a hard size cap to
+                        # prevent memory-exhaustion from an oversized response.
                         async with session.get(lua_url, timeout=30) as lua_response:
                             if lua_response.status == 200:
-                                lua_content = await lua_response.text()
+                                # StreamReader.read(n) may return a single
+                                # chunk before EOF for streamed responses,
+                                # which truncated the file and broke hex
+                                # decoding. Loop until EOF or the size cap.
+                                raw_chunks: list[bytes] = []
+                                remaining = LUA_DOWNLOAD_MAX_BYTES + 1
+                                while remaining > 0:
+                                    chunk = await lua_response.content.read(remaining)
+                                    if not chunk:
+                                        break
+                                    raw_chunks.append(chunk)
+                                    remaining -= len(chunk)
+                                raw_bytes = b"".join(raw_chunks)
+                                if len(raw_bytes) > LUA_DOWNLOAD_MAX_BYTES:
+                                    _LOGGER.error(
+                                        "lua download rejected: response too large (%d bytes, limit %d, device=%s)",
+                                        len(raw_bytes), LUA_DOWNLOAD_MAX_BYTES, sn,
+                                    )
+                                    return False, ""
+                                lua_content = raw_bytes.decode("utf-8", errors="ignore")
+
+                                # Audit log: origin, size and content hash so a
+                                # later misbehaving device can be traced to the
+                                # exact script it loaded.
+                                content_hash = hashlib.sha256(raw_bytes).hexdigest()[:16]
+                                _LOGGER.info(
+                                    "lua downloaded: device=%s type=0x%X host=%s size=%d sha256=%s",
+                                    sn, device_type, urlparse(lua_url).hostname,
+                                    len(raw_bytes), content_hash,
+                                )
 
                                 # Decrypt and process Lua code
                                 from .lua import decrypt_lua_code
                                 formatted_lua = decrypt_lua_code(lua_content)
+                                if not formatted_lua:
+                                    _LOGGER.error(
+                                        "lua download rejected: decryption failed (device=%s, type=0x%X)",
+                                        sn, device_type,
+                                    )
+                                    return False, ""
 
                                 # Remove local bit = require("bit")
                                 modified = formatted_lua.replace('local bit = require("bit")', '')
@@ -1295,3 +1398,100 @@ async def download_lua_file(hass, access_token: str, sn: str, device_type: int, 
         _LOGGER.error("lua download error: %s", e)
 
     return False, ""
+
+# Plugin packages are only served by Midea infrastructure; the url comes back
+# inside a cloud response, so anything else is refused.
+PLUGIN_DOWNLOAD_ALLOWED_HOSTS = (
+    "smartmidea.net",
+    "midea.com",
+    "midea.cn",
+)
+
+def _is_allowed_plugin_url(url: str) -> bool:
+    """Return True when the plugin download url points at Midea infrastructure."""
+    try:
+        parsed = urlparse(url)
+    except (TypeError, ValueError):
+        return False
+    if parsed.scheme not in ("http", "https"):
+        return False
+    host = (parsed.hostname or "").lower()
+    if not host:
+        return False
+    return any(host == allowed or host.endswith("." + allowed) for allowed in PLUGIN_DOWNLOAD_ALLOWED_HOSTS)
+
+def get_plugin_file_path(hass_config_dir: str, device_type: int, sn8: str = "") -> Path:
+    """Get the cache path of a device plugin, mirroring the Lua naming scheme."""
+    base = f"T0x{device_type:02X}"
+    name = f"{base}_{sn8}.zip" if sn8 else f"{base}.zip"
+    return Path(hass_config_dir) / PLUGIN_DEVICE_PATH / name
+
+def _write_plugin_file(file_path: Path, content: bytes) -> Path:
+    """Write the plugin package, creating parent directories if needed."""
+    file_path.parent.mkdir(parents=True, exist_ok=True)
+    file_path.write_bytes(content)
+    return file_path
+
+async def ensure_plugin_file(
+    hass,
+    cloud,
+    appliance_code: int,
+    device_type: int,
+    sn8: str = "",
+    model_number: str = "0",
+    manufacturer_code: str = "0000",
+    smart_product_id: str = "",
+) -> Path | None:
+    """Download and cache the App plugin package of a device.
+
+    Returns the cached path, or None when the cloud offers no package for this
+    appliance. Every failure is swallowed: the plugin is only used for model
+    adaptation, so it must never break discovery or setup.
+    """
+    if not device_type:
+        return None
+    file_path = get_plugin_file_path(hass.config.config_dir, device_type, sn8)
+    if file_path.exists() and file_path.stat().st_size:
+        return file_path
+
+    plugin = await cloud.get_plugin_info(
+        appliance_code,
+        device_type,
+        sn8,
+        model_number,
+        manufacturer_code,
+        smart_product_id,
+    )
+    if not plugin:
+        _LOGGER.debug("plugin not offered: device_id=%s type=0x%02X", appliance_code, device_type)
+        return None
+
+    url = plugin.get("url")
+    if not url or not _is_allowed_plugin_url(url):
+        _LOGGER.warning("plugin url rejected: device_id=%s url=%s", appliance_code, url)
+        return None
+
+    try:
+        session = async_get_clientsession(hass)
+        async with session.get(url, timeout=30) as response:
+            if response.status != 200:
+                _LOGGER.warning("plugin download failed: device_id=%s HTTP %s", appliance_code, response.status)
+                return None
+            content = await response.read()
+    except Exception as e:
+        _LOGGER.warning("plugin download error: device_id=%s error=%s", appliance_code, e)
+        return None
+
+    if not content:
+        _LOGGER.warning("plugin download empty: device_id=%s url=%s", appliance_code, url)
+        return None
+
+    written = await hass.async_add_executor_job(_write_plugin_file, file_path, content)
+    _LOGGER.info(
+        "plugin downloaded: device_id=%s path=%s title=%s size=%d",
+        appliance_code,
+        written,
+        plugin.get("title"),
+        len(content),
+    )
+    return written

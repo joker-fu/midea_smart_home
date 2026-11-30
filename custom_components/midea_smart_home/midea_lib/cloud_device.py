@@ -28,6 +28,33 @@ _LOGGER = prefix_logger(_LOGGER, "[cloud_device]")
 # Mark the device unavailable after this many consecutive failed refreshes
 FAILURE_THRESHOLD = 2
 
+def build_query_params(query_config: Any) -> dict[str, Any]:
+    """Convert a device mapping query entry into a cloud Lua query dict.
+
+    Mirrors the query conversion of the LAN polling loop. Shared with the
+    setup-time cloud_v1 probe so probing and polling send identical queries.
+    """
+    if isinstance(query_config, dict):
+        if len(query_config) == 1:
+            key = list(query_config.keys())[0]
+            key = (
+                ",".join([k.strip() for k in key.split(",")])
+                if "," in key
+                else key
+            )
+            return {"query_type": key}
+        return {}
+    if isinstance(query_config, (set, frozenset, list, tuple)):
+        if len(query_config) == 1:
+            key = list(query_config)[0]
+            key = (
+                ",".join([k.strip() for k in key.split(",")])
+                if "," in key
+                else key
+            )
+            return {"query_type": key}
+    return {}
+
 
 class _CloudControllerStub:
     """Minimal controller stand-in so coordinator code can read .ip."""
@@ -329,7 +356,9 @@ class CloudV2Device(BaseCloudDevice):
                     field = node.get("field")
                     if thing_key and field:
                         self._attr_to_field[attr] = (thing_key, field)
-                    if plat == "switch":
+                    if plat in ("switch", "lock"):
+                        # Lock entities send the generic "on"/"off" rationale
+                        # strings too, but Thing properties are real booleans.
                         self._bool_attrs.add(attr)
                 if node.get("section") and entity_key:
                     self._section_sensors.append(
@@ -340,6 +369,19 @@ class CloudV2Device(BaseCloudDevice):
                             node.get("list_match"),
                         )
                     )
+                # Dict-style options (grouped controls) write raw Thing
+                # properties that have no entity of their own, e.g. a noise
+                # preset sending autoModeSelection + wind speed offset.
+                options = node.get("options")
+                if isinstance(options, dict):
+                    for option_value in options.values():
+                        if not isinstance(option_value, dict):
+                            continue
+                        for option_key, value in option_value.items():
+                            if isinstance(value, (bool, int, float, str)):
+                                self._attr_to_thing.setdefault(
+                                    str(option_key), str(option_key)
+                                )
                 # Thing-style light configs use raw thing keys directly.
                 for key_name in ("power_key", "brightness_key", "effect_key"):
                     thing_key = node.get(key_name)
@@ -534,14 +576,17 @@ class CloudV2Device(BaseCloudDevice):
         properties: dict[str, Any],
         action_calls: list[tuple[str, str, dict[str, Any]]],
     ) -> None:
-        if properties:
+        # The Thing API rejects a batch body ("物模型参数校验失败"), so every
+        # property is written with its own PUT.
+        for key, value in properties.items():
             if not await self._cloud.set_thing_properties(
-                self._appliance_code, properties
+                self._appliance_code, {key: value}
             ):
                 _LOGGER.warning(
-                    "set thing properties failed: device_id=%s properties=%s",
+                    "set thing properties failed: device_id=%s property=%s value=%s",
                     self._device_id,
-                    list(properties),
+                    key,
+                    value,
                 )
         for module_code, action_code, body in action_calls:
             response = await self._cloud.perform_thing_action(
@@ -579,9 +624,7 @@ class CloudV1Device(BaseCloudDevice):
         subtype: int = 0,
         model_number: str | int = 0,
         manufacturer_code: str = "0000",
-        category: str = "",
-        lua_file: str = "",
-        lua_common_dir: str = "",
+        category: str = ""
     ) -> None:
         super().__init__(
             hass=hass,
@@ -605,30 +648,8 @@ class CloudV1Device(BaseCloudDevice):
 
     @staticmethod
     def _build_query_params(query_config: Any) -> dict[str, Any]:
-        """Convert a mapping query entry into a cloud Lua query dict.
-
-        Mirrors the query conversion of the LAN polling loop.
-        """
-        if isinstance(query_config, dict):
-            if len(query_config) == 1:
-                key = list(query_config.keys())[0]
-                key = (
-                    ",".join([k.strip() for k in key.split(",")])
-                    if "," in key
-                    else key
-                )
-                return {"query_type": key}
-            return {}
-        if isinstance(query_config, (set, frozenset, list, tuple)):
-            if len(query_config) == 1:
-                key = list(query_config)[0]
-                key = (
-                    ",".join([k.strip() for k in key.split(",")])
-                    if "," in key
-                    else key
-                )
-                return {"query_type": key}
-        return {}
+        """Convert a mapping query entry into a cloud Lua query dict."""
+        return build_query_params(query_config)
 
     def _apply_status_logic(self, status: dict[str, Any]) -> dict[str, Any]:
         """Apply default values and calculations over the merged state."""

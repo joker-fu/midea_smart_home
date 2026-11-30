@@ -39,7 +39,7 @@
           "scan_address": "Enter router address (e.g., 192.168.1.1) to scan entire subnet, device IP to scan specific device, or 'auto' for automatic detection",
           "scan_mode": "Note: In broadcast mode, if the device list is repeatedly incomplete, try unicast mode (scanning may take longer in this mode; please wait patiently)."
         },
-        "description": "Sign in with the Midea Meiju app credentials, download the required cloud resources, then probe each device in the order ☁️Cloud V2 → 🖥️Lan → ☁️Cloud V1.",
+        "description": "Sign in with the Midea Meiju app credentials, download the required cloud resources, then probe each device in the order 🖥️Lan → ☁️Cloud V1 → ☁️Cloud V2.",
         "title": "Hybrid Add Devices"
       },
       "discover": {
@@ -152,11 +152,11 @@
         "data": {
           "devices": "Devices"
         },
-        "description": "Select devices to add. The badge shows how each device is connected (🖥️Lan / ☁️Cloud V2 / ☁️Cloud V1).{pending_notice}{unsupported_list}",
+        "description": "Select devices to add. The badge shows how each device is connected (🖥️Lan / ☁️Cloud V2 / ☁️Cloud V1).{pending_notice}{unsupported_list}{already_added_notice}",
         "title": "Select Devices"
       },
       "user": {
-        "description": "Choose how to add devices. LAN mode connects locally only; hybrid mode probes ☁️Cloud V2 → 🖥️Lan → ☁️Cloud V1:",
+        "description": "Choose how to add devices. LAN mode connects locally only; hybrid mode probes 🖥️Lan → ☁️Cloud V1 → ☁️Cloud V2:",
         "menu_options": {
           "auto_add_device": "☁️ Hybrid Mode (cloud + LAN auto probe)",
           "local_add_device": "🖥️ LAN Mode (local only, no cloud probing)",
@@ -236,6 +236,9 @@
       },
       "feedback": {
         "name": "Burning State"
+      },
+      "feeding_protection_status": {
+        "name": "Feed Protection Status"
       },
       "filter": {
         "name": "Filter Status"
@@ -439,7 +442,8 @@
               "heating": "Heating",
               "soft_wind": "Soft Wind",
               "ventilation": "Ventilation",
-              "ventilation_blowing": "Ventilation + Blowing"
+              "ventilation_blowing": "Ventilation + Blowing",
+              "ventilation_heating": "Ventilation + Heating"
             }
           },
           "swing_mode": {
@@ -2190,6 +2194,23 @@
           "mode_1": "Mode 1",
           "mode_2": "Mode 2",
           "off": "Off"
+        }
+      },
+      "purifier_wind_speed": {
+        "name": "Fan speed",
+        "state": {
+          "high": "High",
+          "low": "Low",
+          "middle": "Medium"
+        }
+      },
+      "purifier_work_mode": {
+        "name": "Work mode",
+        "state": {
+          "air_dry": "Air dry",
+          "hosting": "Smart hosting",
+          "manual": "Manual",
+          "sleep": "Sleep"
         }
       },
       "quantified_water_volume": {
@@ -4335,7 +4356,7 @@
           "scan_address": "Enter router address to scan entire subnet, device IP to scan specific device, or 'auto' for automatic detection",
           "scan_mode": "Note: In broadcast mode, if the device list is repeatedly incomplete, try unicast mode (scanning may take longer in this mode; please wait patiently)."
         },
-        "description": "Scan the local network and probe each device in the order ☁️Cloud V2 → 🖥️Lan → ☁️Cloud V1 (already added devices will be filtered out).",
+        "description": "Scan the local network and probe each device in the order 🖥️Lan → ☁️Cloud V1 → ☁️Cloud V2 (already added devices will be filtered out).",
         "title": "Hybrid Add Device"
       },
       "add_device_local": {
@@ -4382,13 +4403,14 @@
       "configure_cloud_stats": {
         "data": {
           "cloud_stats_interval": "Cloud Statistics Polling Interval",
+          "option_disabled": "Disabled",
           "option_1h": "Every 1 hour",
           "option_3h": "Every 3 hours",
           "option_6h": "Every 6 hours",
           "option_12h": "Every 12 hours",
           "option_24h": "Every 24 hours"
         },
-        "description": "Configure how often the integration polls Midea Cloud for energy statistics (yesterday/monthly/yearly consumption).\n\n💡 Longer intervals reduce cloud requests and the chance of triggering \"account login\" alerts in the Midea app. Yesterday's consumption is finalised after midnight, so 6 hours or more is usually enough.\n\nCurrent setting: {current_interval}",
+        "description": "Configure how often the integration polls Midea Cloud for energy statistics (yesterday/monthly/yearly consumption).\n\n💡 Longer intervals reduce cloud requests and the chance of triggering \"account login\" alerts in the Midea app. Yesterday's consumption is finalised after midnight, so 6 hours or more is usually enough.\n\n🚫 Selecting \"Disabled\" turns cloud statistics off entirely: no cloud requests are made and the statistics sensors are removed.\n\nCurrent setting: {current_interval}",
         "title": "Configure Cloud Statistics Interval"
       },
       "configure_notifications": {
@@ -4518,7 +4540,7 @@
         "data": {
           "devices": "Devices"
         },
-        "description": "Select devices to add. The badge shows how each device is connected (🖥️Lan / ☁️Cloud V2 / ☁️Cloud V1).{pending_notice}{unsupported_list}",
+        "description": "Select devices to add. The badge shows how each device is connected (🖥️Lan / ☁️Cloud V2 / ☁️Cloud V1).{pending_notice}{unsupported_list}{already_added_notice}",
         "title": "Select New Devices"
       },
       "select_device_option": {
