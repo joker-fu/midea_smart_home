@@ -249,6 +249,17 @@ DEVICE_MAPPING = {
     "38207821": {
         "rationale": ["off", "on"],
         "entities": {
+            # App-style delayed start: user picks a target clock time; time.py
+            # converts it to a minute duration (wrapping past midnight) and
+            # merges appointment=1 so both TLVs travel in the same frame.
+            Platform.TIME: {
+                "appointment_time": {
+                    "translation_key": "appointment_start_time",
+                    "target_keys": {"duration": "appointment_time"},
+                    "time_mode": "convert",
+                    "command": {"appointment": 1},
+                },
+            },
             Platform.LOCK: {
                 "baby_lock": {
                     "translation_key": "child_lock",
@@ -256,6 +267,13 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.SWITCH: {
+                "appointment": {
+                    # ON re-arms with the device's current delay (include_current);
+                    # OFF cancels and clears the stored delay.
+                    "translation_key": "appointment_switch",
+                    "rationale": [0, 1],
+                    "include_current": ["appointment_time"]
+                },
                 "power": {
                     "device_class": SwitchDeviceClass.SWITCH
                 },
@@ -385,6 +403,12 @@ DEVICE_MAPPING = {
                     "device_class": SensorDeviceClass.DURATION,
                     "unit_of_measurement": UnitOfTime.MINUTES,
                     "state_class": SensorStateClass.MEASUREMENT
+                },
+                "appointment_time": {
+                    "device_class": SensorDeviceClass.DURATION,
+                    "unit_of_measurement": UnitOfTime.MINUTES,
+                    "state_class": SensorStateClass.MEASUREMENT,
+                    "translation_key": "appointment_time"
                 }
             }
         }

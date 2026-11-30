@@ -2181,12 +2181,30 @@ DEVICE_MAPPING = {
             ],
         },
         "entities": {
+            # App-style delayed start: user picks a target clock time; time.py
+            # converts it to a minute duration (wrapping past midnight) and
+            # merges appointment=on so flag+time travel in the same frame.
+            Platform.TIME: {
+                "appointment_time": {
+                    "translation_key": "appointment_start_time",
+                    "target_keys": {"duration": "appointment_time"},
+                    "time_mode": "convert",
+                    "command": {"appointment": "on"},
+                },
+            },
             Platform.LOCK: {
                 "lock": {
                     "translation_key": "child_lock"
                 }
             },
             Platform.SWITCH: {
+                "appointment": {
+                    # ON re-arms with the device's current delay (include_current);
+                    # OFF cancels and clears the stored delay.
+                    "translation_key": "appointment_switch",
+                    "rationale": ["off", "on"],
+                    "include_current": ["appointment_time"]
+                },
                 "power": {
                     "device_class": SwitchDeviceClass.SWITCH,
                 },
@@ -2384,6 +2402,12 @@ DEVICE_MAPPING = {
                     "unit_of_measurement": "kWh",
                     "state_class": SensorStateClass.TOTAL_INCREASING,
                     "suggested_display_precision": 3
+                },
+                "appointment_time": {
+                    "device_class": SensorDeviceClass.DURATION,
+                    "unit_of_measurement": UnitOfTime.MINUTES,
+                    "state_class": SensorStateClass.MEASUREMENT,
+                    "translation_key": "appointment_time"
                 }
             }
         }
@@ -2394,12 +2418,30 @@ DEVICE_MAPPING = {
         # local link gets no response in either direction — cloud-only path.
         # No 03db either: water/power registers return 0xFFFF (no metering).
         "entities": {
+            # App-style delayed start: user picks a target clock time; time.py
+            # converts it to a minute duration (wrapping past midnight) and
+            # merges appointment=on so flag+time travel in the same frame.
+            Platform.TIME: {
+                "appointment_time": {
+                    "translation_key": "appointment_start_time",
+                    "target_keys": {"duration": "appointment_time"},
+                    "time_mode": "convert",
+                    "command": {"appointment": "on"},
+                },
+            },
             Platform.LOCK: {
                 "lock": {
                     "translation_key": "child_lock"
                 }
             },
             Platform.SWITCH: {
+                "appointment": {
+                    # ON re-arms with the device's current delay (include_current);
+                    # OFF cancels and clears the stored delay.
+                    "translation_key": "appointment_switch",
+                    "rationale": ["off", "on"],
+                    "include_current": ["appointment_time"]
+                },
                 "power": {
                     "device_class": SwitchDeviceClass.SWITCH,
                 },
@@ -2586,6 +2628,12 @@ DEVICE_MAPPING = {
                     "device_class": SensorDeviceClass.DURATION,
                     "unit_of_measurement": UnitOfTime.MINUTES,
                     "state_class": SensorStateClass.MEASUREMENT
+                },
+                "appointment_time": {
+                    "device_class": SensorDeviceClass.DURATION,
+                    "unit_of_measurement": UnitOfTime.MINUTES,
+                    "state_class": SensorStateClass.MEASUREMENT,
+                    "translation_key": "appointment_time"
                 }
             }
         }

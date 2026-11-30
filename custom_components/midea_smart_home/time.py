@@ -112,8 +112,9 @@ class MideaTimeEntity(MideaBaseEntity, TimeEntity):
             try:
                 duration_minutes = int(duration_minutes)
 
-                # Check if timer is not set (duration is 0)
-                if duration_minutes == 0:
+                # Unset timer: 0 on most devices; 0xFFFF (65535) is the
+                # protocol "no value" sentinel some devices report instead.
+                if duration_minutes in (0, 0xFFFF):
                     return None
 
                 if self._time_mode == "convert":

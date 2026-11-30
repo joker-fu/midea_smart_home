@@ -34,13 +34,15 @@ async def async_setup_entry(
                 condition = config.get("condition")
                 command = config.get("command")
                 control_key = config.get("control_key")
+                status_key = config.get("status_key")
                 include_current = config.get("include_current")
                 command_on = config.get("command_on")
                 command_off = config.get("command_off")
                 entities.append(
                     MideaSwitchEntity(
                         coordinator, device_id, device_type, sn, sn8, device_name,
-                        switch_id, switch_rationale, condition, command, control_key, include_current, model,
+                        switch_id, switch_rationale, condition, command, control_key, status_key,
+                        include_current, model,
                         config, command_on, command_off
                     )
                 )
@@ -64,6 +66,7 @@ class MideaSwitchEntity(MideaBaseEntity, SwitchEntity):
         condition: dict = None,
         command: dict = None,
         control_key: str = None,
+        status_key: str = None,
         include_current: list = None,
         model: str = None,
         config: dict = None,
@@ -76,6 +79,9 @@ class MideaSwitchEntity(MideaBaseEntity, SwitchEntity):
         )
         self._switch_id = switch_id
         self._control_key = control_key or switch_id
+        # Status attribute to derive on/off from, when it differs from the
+        # switch key (e.g. an "appointment" switch driven by work_status).
+        self._status_key = status_key or switch_id
         self._command = command
         self._include_current = include_current or []
         self._command_on = command_on
@@ -102,7 +108,7 @@ class MideaSwitchEntity(MideaBaseEntity, SwitchEntity):
 
     @property
     def is_on(self) -> bool:
-        return self._get_status_on_off(self._switch_id)
+        return self._get_status_on_off(self._status_key)
 
     async def _async_set_status_on_off(self, attribute_key: str, turn_on: bool) -> None:
         command = self._command_on if turn_on else self._command_off

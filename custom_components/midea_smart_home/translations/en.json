@@ -3788,6 +3788,9 @@
       "aidry": {
         "name": "AI Dry"
       },
+      "appointment_switch": {
+        "name": "Delayed Start"
+      },
       "air_remove_odor": {
         "name": "Air Sterilization"
       },
@@ -4248,6 +4251,9 @@
       }
     },
     "time": {
+      "appointment_start_time": {
+        "name": "Delayed Start Time"
+      },
       "power_off_timer": {
         "name": "Power Off Timer"
       },

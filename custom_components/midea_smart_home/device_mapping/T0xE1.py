@@ -388,6 +388,18 @@ DEVICE_MAPPING = {
         "control_timeout": 60,
         "initial_query": [{}],
         "centralized": [],
+        "calculate": {
+            "get": [
+                {
+                    "lvalue": "[order_set_time]",
+                    "rvalue": "[order_set_hour] * 60 + [order_set_min]"
+                },
+                {
+                    "lvalue": "[order_left_time]",
+                    "rvalue": "[order_left_hour] * 60 + [order_left_min]"
+                }
+            ]
+        },
         "entities": {
             Platform.LOCK: {
                 "lock": {
@@ -405,7 +417,27 @@ DEVICE_MAPPING = {
                     "condition": {"not_in": ["mode", ["soak_wash", "fast_wash"]]},
                 },
             },
+            # App-style delayed start: user picks a target clock time; time.py
+            # converts it to an order duration (wrapping past midnight) and
+            # merges work_status=order so the Lua writes the time bytes.
+            Platform.TIME: {
+                "appointment_time": {
+                    "translation_key": "appointment_start_time",
+                    "target_keys": {"hour": "order_set_hour", "minute": "order_set_min"},
+                    "time_mode": "convert",
+                    "command": {"work_status": "order"},
+                },
+            },
             Platform.SWITCH: {
+                "appointment": {
+                    # Armed = work_status "order". ON re-arms with the device's
+                    # current order hour/min (include_current); OFF cancels.
+                    "translation_key": "appointment_switch",
+                    "status_key": "work_status",
+                    "control_key": "work_status",
+                    "rationale": ["cancel", "order"],
+                    "include_current": ["order_set_hour", "order_set_min"]
+                },
                 "work_status": {
                     "translation_key": "control_status",
                     "rationale": ["cancel", "work"],
@@ -552,6 +584,18 @@ DEVICE_MAPPING = {
                     "device_class": SensorDeviceClass.DURATION,
                     "unit_of_measurement": UnitOfTime.MINUTES,
                     "state_class": SensorStateClass.MEASUREMENT,
+                },
+                "order_set_time": {
+                    "device_class": SensorDeviceClass.DURATION,
+                    "unit_of_measurement": UnitOfTime.MINUTES,
+                    "state_class": SensorStateClass.MEASUREMENT,
+                    "translation_key": "appointment_time",
+                },
+                "order_left_time": {
+                    "device_class": SensorDeviceClass.DURATION,
+                    "unit_of_measurement": UnitOfTime.MINUTES,
+                    "state_class": SensorStateClass.MEASUREMENT,
+                    "translation_key": "order_time",
                 },
                 "air_left_hour": {
                     "device_class": SensorDeviceClass.DURATION,
