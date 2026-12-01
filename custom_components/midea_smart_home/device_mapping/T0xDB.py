@@ -2181,15 +2181,22 @@ DEVICE_MAPPING = {
             ],
         },
         "entities": {
-            # App-style delayed start: user picks a target clock time; time.py
-            # converts it to a minute duration (wrapping past midnight) and
-            # merges appointment=on so flag+time travel in the same frame.
+            # Appointment start time: the device delay counts to the program
+            # START. Picking a time only parks a pending value; the
+            # appointment switch arms it.
             Platform.TIME: {
                 "appointment_time": {
                     "translation_key": "appointment_start_time",
+                    "time_mode": "start",
                     "target_keys": {"duration": "appointment_time"},
-                    "time_mode": "convert",
-                    "command": {"appointment": "on"},
+                    # V2 slots + merge=false so the frame only writes the
+                    # start command (body[2]), appointment flag (body[35])
+                    # and delay (body[14]/[15]); the legacy path would clobber
+                    # body[13]/[16] bits.
+                    "command": {"appointment": "on", "merge": "false",
+                                "protocol_v": 2, "control_status": "start"},
+                    "armed_key": "appointment",
+                    "armed_on": "on",
                 },
             },
             Platform.LOCK: {
@@ -2199,11 +2206,20 @@ DEVICE_MAPPING = {
             },
             Platform.SWITCH: {
                 "appointment": {
-                    # ON re-arms with the device's current delay (include_current);
-                    # OFF cancels and clears the stored delay.
+                    # ON arms with the pending start time (or the device's
+                    # current delay) plus the start command the app sends
+                    # after setting the delay; OFF cancels and clears.
                     "translation_key": "appointment_switch",
                     "rationale": ["off", "on"],
-                    "include_current": ["appointment_time"]
+                    "command_on": {"appointment": "on", "merge": "false",
+                                   "protocol_v": 2, "control_status": "start"},
+                    # Cancel: clear the flag AND pause — once armed the machine
+                    # sits in its delay state, and a flag-only frame leaves the
+                    # countdown running (the machine's own delay_pause state).
+                    "command_off": {"appointment": "off", "control_status": "pause",
+                                    "merge": "false", "protocol_v": 2},
+                    "pending_time_key": "appointment_time",
+                    "pending_fields": {"duration": "appointment_time"}
                 },
                 "power": {
                     "device_class": SwitchDeviceClass.SWITCH,
@@ -2418,15 +2434,20 @@ DEVICE_MAPPING = {
         # local link gets no response in either direction — cloud-only path.
         # No 03db either: water/power registers return 0xFFFF (no metering).
         "entities": {
-            # App-style delayed start: user picks a target clock time; time.py
-            # converts it to a minute duration (wrapping past midnight) and
-            # merges appointment=on so flag+time travel in the same frame.
+            # Appointment start time: the device delay counts to the program
+            # START. Picking a time only parks a pending value; the
+            # appointment switch arms it.
             Platform.TIME: {
                 "appointment_time": {
                     "translation_key": "appointment_start_time",
+                    "time_mode": "start",
                     "target_keys": {"duration": "appointment_time"},
-                    "time_mode": "convert",
-                    "command": {"appointment": "on"},
+                    # v88 has no V2 appointment slot (v92's body[35] write is
+                    # absent), so the flag travels in the legacy body[13] bit;
+                    # merge=false would mask exactly that bit away.
+                    "command": {"appointment": "on", "control_status": "start"},
+                    "armed_key": "appointment",
+                    "armed_on": "on",
                 },
             },
             Platform.LOCK: {
@@ -2436,11 +2457,18 @@ DEVICE_MAPPING = {
             },
             Platform.SWITCH: {
                 "appointment": {
-                    # ON re-arms with the device's current delay (include_current);
-                    # OFF cancels and clears the stored delay.
+                    # ON arms with the pending start time (or the device's
+                    # current delay) plus the start command the app sends
+                    # after setting the delay; OFF cancels and clears.
+                    # Legacy flag in body[13]: this Lua has no body[35] V2
+                    # slot, and merge=false would mask body[13] itself.
                     "translation_key": "appointment_switch",
                     "rationale": ["off", "on"],
-                    "include_current": ["appointment_time"]
+                    "command_on": {"appointment": "on", "control_status": "start"},
+                    # Cancel: clear the flag AND pause (see 38129929).
+                    "command_off": {"appointment": "off", "control_status": "pause"},
+                    "pending_time_key": "appointment_time",
+                    "pending_fields": {"duration": "appointment_time"}
                 },
                 "power": {
                     "device_class": SwitchDeviceClass.SWITCH,

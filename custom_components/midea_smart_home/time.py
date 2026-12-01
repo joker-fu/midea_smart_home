@@ -1,6 +1,7 @@
 import logging
 import math
 from datetime import time, datetime, timedelta
+from typing import Any
 
 from homeassistant.components.time import TimeEntity
 from homeassistant.config_entries import ConfigEntry
@@ -15,6 +16,52 @@ from .midea_lib.logger import prefix_logger
 
 _LOGGER = logging.getLogger(__name__)
 _LOGGER = prefix_logger(_LOGGER, "[entity]")
+
+# Appointment delay bounds: laundry/dishwasher appointments start at most
+# one day ahead.
+APPOINTMENT_DELAY_MIN_MINUTES = 1
+APPOINTMENT_DELAY_MAX_MINUTES = 1440
+
+def resolve_start_delay(target: time, now: datetime) -> int | None:
+    """Convert a picked start clock time into a delay in minutes.
+
+    The device appointment field is "minutes until the program starts", so
+    the user picks the start clock directly and the delay is simply
+    target-minus-now. A target earlier than now wraps to tomorrow (+24h).
+    Returns None (with a warning) when the delay falls outside the protocol
+    bounds so callers can refuse to send a bad frame.
+    """
+    target_datetime = datetime.combine(now.date(), target)
+    delay = target_datetime - now
+    if delay.total_seconds() <= 0:
+        delay += timedelta(hours=24)
+    minutes = math.ceil(delay.total_seconds() / 60)
+    if minutes < APPOINTMENT_DELAY_MIN_MINUTES or minutes > APPOINTMENT_DELAY_MAX_MINUTES:
+        _LOGGER.warning(
+            "appointment delay out of range: target=%s minutes=%s",
+            target, minutes
+        )
+        return None
+    return minutes
+
+def build_start_delay(target_keys: dict, target: time, now: datetime) -> dict | None:
+    """Build the control payload fields for a picked start time.
+
+    Maps the resolved delay onto either a single duration field or separate
+    hour/minute fields, mirroring target_keys of the classic modes.
+    """
+    minutes = resolve_start_delay(target, now)
+    if minutes is None:
+        return None
+    if "duration" in target_keys:
+        return {target_keys["duration"]: minutes}
+    if "hour" in target_keys and "minute" in target_keys:
+        return {
+            target_keys["hour"]: minutes // 60,
+            target_keys["minute"]: minutes % 60,
+        }
+    _LOGGER.error("appointment target_keys missing: keys=%s", sorted(target_keys))
+    return None
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -69,7 +116,19 @@ class MideaTimeEntity(MideaBaseEntity, TimeEntity):
         # Determine time mode:
         # - "direct": device receives absolute time directly (user input -> device)
         # - "convert": device receives relative time/duration (user input -> convert to duration -> device)
+        # - "start": appointment start time. Picking only parks a pending
+        #   value; the appointment switch arms it. See
+        #   resolve_start_delay/build_start_delay above.
         self._time_mode = config.get("time_mode", "convert")
+        # Start-mode config: how to detect "armed".
+        self._armed_key = config.get("armed_key")
+        self._armed_on = config.get("armed_on")
+        # Optional calculated status key holding the armed delay as one
+        # number (e.g. the dishwasher's order_set_time), preferred over the
+        # raw target_keys when deriving the displayed start clock.
+        self._duration_key = config.get("duration_key")
+        # Key under which the pending pick is parked on the coordinator.
+        self._pending_key = config.get("pending_key", entity_key)
         # Check if using single duration field or separate hour/minute fields
         self._use_duration = "duration" in self._target_keys
 
@@ -92,11 +151,62 @@ class MideaTimeEntity(MideaBaseEntity, TimeEntity):
             _LOGGER.warning("thing time parse failed: entity=%s value=%s", self._entity_key, raw)
             return None
 
+    def _is_armed(self) -> bool:
+        """Whether the device reports the appointment as armed (start mode)."""
+        if not self._armed_key:
+            return False
+        value = (self.coordinator.data or {}).get(self._armed_key)
+        if value is None:
+            return False
+        if isinstance(self._armed_on, str):
+            return value == self._armed_on
+        try:
+            # Numeric armed value: the device may report wider bit fields
+            # (e.g. the dryer's 2-bit appointment slot), so any nonzero
+            # means armed, matching the switch rationale fallback.
+            return int(value) != 0
+        except (TypeError, ValueError):
+            return False
+
+    def _start_native_value(self) -> time | None:
+        """Start clock for time_mode="start"."""
+        if not self.coordinator.data:
+            return None
+
+        pending = self.coordinator.pending_start.get(self._pending_key)
+        if not self._is_armed():
+            # Not armed yet: show the parked pick so the entity reflects the
+            # selection until the appointment switch applies it.
+            if pending is not None:
+                return time(hour=pending.hour, minute=pending.minute)
+            return None
+
+        # Armed: the device delay counts to the program start, so the start
+        # clock is now + delay.
+        duration_key = self._duration_key or self._target_keys.get("duration")
+        if duration_key is not None:
+            minutes = self.coordinator.data.get(duration_key)
+            if minutes is None:
+                return None
+            try:
+                minutes = int(minutes)
+            except (TypeError, ValueError):
+                return None
+            # Unset appointment: 0, or the 0xFFFF protocol sentinel.
+            if minutes in (0, 0xFFFF):
+                return None
+            start = datetime.now() + timedelta(minutes=minutes)
+            return time(hour=start.hour, minute=start.minute)
+        return None
+
     @property
     def native_value(self) -> time | None:
         """Return the current time value."""
         if not self.coordinator.data:
             return None
+
+        if self._time_mode == "start":
+            return self._start_native_value()
 
         if self._thing_mode:
             # cloud_v2: flattened dotted keys hold the nested field value
@@ -162,6 +272,44 @@ class MideaTimeEntity(MideaBaseEntity, TimeEntity):
                 _LOGGER.warning("time conversion failed: entity=%s", self._entity_key)
                 return None
 
+    def _handle_coordinator_update(self) -> None:
+        # Start mode: once the device reports the appointment as armed the
+        # pending pick has been consumed by the arm frame, so drop it —
+        # otherwise a later device-side cancel would resurrect a stale
+        # selection. Pending lives outside coordinator.data and cannot be
+        # clobbered by status polling.
+        if self._time_mode == "start" and self._is_armed():
+            self.coordinator.clear_pending_start(self._pending_key)
+        super()._handle_coordinator_update()
+
+    async def _async_set_start_value(self, value: time) -> None:
+        """Store or apply a picked start time (time_mode="start")."""
+        now = datetime.now()
+        if resolve_start_delay(value, now) is None:
+            return
+
+        if self._is_armed():
+            # Device already armed: apply immediately, flag and time in the
+            # same frame (the Lua encoders only write the delay when the
+            # appointment flag travels along).
+            payload = build_start_delay(self._target_keys, value, now)
+            if payload is None:
+                return
+            command = dict(self._config.get("command", {}))
+            command.update(payload)
+            await self.coordinator.async_set_control(command)
+            self.coordinator.clear_pending_start(self._pending_key)
+            return
+
+        # Not armed: park the pick as pending — the appointment switch sends
+        # flag + delay in one frame when armed. No command goes out here so
+        # partially picked times never arm the appointment.
+        target = datetime.combine(now.date(), value)
+        if target <= now:
+            target += timedelta(days=1)
+        self.coordinator.set_pending_start(self._pending_key, target)
+        self.async_write_ha_state()
+
     async def async_set_value(self, value: time) -> None:
         """Set the time value."""
         try:
@@ -169,6 +317,10 @@ class MideaTimeEntity(MideaBaseEntity, TimeEntity):
 
             # Get command configuration if exists
             command_config = self._config.get("command", {})
+
+            if self._time_mode == "start":
+                await self._async_set_start_value(value)
+                return
 
             if self._thing_mode:
                 # cloud_v2: write the formatted value into the nested field

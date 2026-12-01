@@ -1,5 +1,5 @@
 import logging
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Any, Union
 
 from homeassistant.components.persistent_notification import async_create, async_dismiss
@@ -141,6 +141,12 @@ class MideaCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._was_available: bool | None = None
         self._initialized: bool = False
         self._active: bool = True
+        # Pending appointment start times keyed by time entity key: values
+        # picked in a TIME entity but not applied yet. Kept outside
+        # coordinator.data so status polling can never overwrite them (see
+        # MideaTimeEntity time_mode="start" and MideaSwitchEntity
+        # pending_time_key).
+        self.pending_start: dict[str, datetime] = {}
 
         super().__init__(
             hass,
@@ -255,6 +261,18 @@ class MideaCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     async def async_set_controls(self, controls: dict[str, ControlValue]) -> StatusDict:
         """Send multiple control commands."""
         return await self.async_set_control(controls)
+
+    def set_pending_start(self, key: str, target: datetime) -> None:
+        """Remember a picked start time until the appointment switch applies it."""
+        self.pending_start[key] = target
+
+    def take_pending_start(self, key: str) -> datetime | None:
+        """Pop a pending start time (consumed by arming the appointment)."""
+        return self.pending_start.pop(key, None)
+
+    def clear_pending_start(self, key: str) -> None:
+        """Drop a pending start time without applying it."""
+        self.pending_start.pop(key, None)
 
 
 class MideaCloudStatsCoordinator(DataUpdateCoordinator[dict[str, Any]]):

@@ -1,4 +1,5 @@
 import logging
+from datetime import datetime, time
 from typing import Any
 
 from homeassistant.components.switch import SwitchDeviceClass, SwitchEntity
@@ -10,6 +11,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import DOMAIN
 from .coordinator import MideaCoordinator
 from .entity import MideaBaseEntity, iter_midea_device_configs
+from .time import build_start_delay
 
 from .midea_lib.logger import prefix_logger
 
@@ -38,12 +40,15 @@ async def async_setup_entry(
                 include_current = config.get("include_current")
                 command_on = config.get("command_on")
                 command_off = config.get("command_off")
+                pending_time_key = config.get("pending_time_key")
+                pending_fields = config.get("pending_fields") or {}
                 entities.append(
                     MideaSwitchEntity(
                         coordinator, device_id, device_type, sn, sn8, device_name,
                         switch_id, switch_rationale, condition, command, control_key, status_key,
                         include_current, model,
-                        config, command_on, command_off
+                        config, command_on, command_off,
+                        pending_time_key, pending_fields
                     )
                 )
 
@@ -72,6 +77,8 @@ class MideaSwitchEntity(MideaBaseEntity, SwitchEntity):
         config: dict = None,
         command_on: dict | None = None,
         command_off: dict | None = None,
+        pending_time_key: str | None = None,
+        pending_fields: dict | None = None,
     ):
         super().__init__(
             coordinator, device_id, device_type, sn, sn8, device_name, switch_id, model,
@@ -86,6 +93,11 @@ class MideaSwitchEntity(MideaBaseEntity, SwitchEntity):
         self._include_current = include_current or []
         self._command_on = command_on
         self._command_off = command_off
+        # Appointment switches: when set, arming pulls the picked start time
+        # (TIME entity pending value, keyed by the time entity key) into the
+        # same frame; pending_fields maps it onto the payload fields.
+        self._pending_time_key = pending_time_key
+        self._pending_fields = pending_fields or {}
 
     def _get_status_on_off(self, attribute_key: str) -> bool:
         data = self.coordinator.data or {}
@@ -100,19 +112,81 @@ class MideaSwitchEntity(MideaBaseEntity, SwitchEntity):
             # Handle special states like 'delay_off' which should be treated as 'off'
             if status == 'delay_off':
                 return False
-            _LOGGER.warning(
-                "status value not in rationale: attribute=%s value=%s rationale=%s",
-                attribute_key, status, self._rationale
-            )
+            # A switch deriving its state from another attribute
+            # (status_key) legitimately sees values outside its rationale.
+            if self._status_key == self._switch_id:
+                _LOGGER.warning(
+                    "status value not in rationale: attribute=%s value=%s rationale=%s",
+                    attribute_key, status, self._rationale
+                )
         return False
 
     @property
     def is_on(self) -> bool:
         return self._get_status_on_off(self._status_key)
 
+    def _build_pending_payload(self) -> dict | None:
+        """Resolve the delay payload for an arm command (start mode).
+
+        Prefers the start time picked in the TIME entity (pending); falls
+        back to the device's current delay so re-arming keeps the existing
+        appointment. Returns None (with a warning) when neither yields a
+        usable delay — the caller must not arm without a valid time, because
+        the Lua encoders write the delay bytes whenever the flag is present.
+        """
+        target = self.coordinator.take_pending_start(self._pending_time_key)
+        if target is not None:
+            target_time = time(hour=target.hour, minute=target.minute)
+            return build_start_delay(self._pending_fields, target_time, datetime.now())
+
+        if "duration" in self._pending_fields:
+            key = self._pending_fields["duration"]
+            value = self._get_nested_value(key)
+            try:
+                minutes = int(value)
+            except (TypeError, ValueError):
+                minutes = 0
+            if minutes in (0, 0xFFFF):
+                _LOGGER.warning(
+                    "arm without appointment time refused: switch=%s delay=%s",
+                    self._switch_id, value,
+                )
+                return None
+            return {key: minutes}
+
+        hour_key = self._pending_fields.get("hour")
+        minute_key = self._pending_fields.get("minute")
+        try:
+            hours = int(self._get_nested_value(hour_key))
+            minutes = int(self._get_nested_value(minute_key))
+        except (TypeError, ValueError):
+            hours = minutes = 0
+        if hours <= 0 and minutes <= 0:
+            _LOGGER.warning(
+                "arm without appointment time refused: switch=%s delay=%s:%s",
+                self._switch_id, hours, minutes,
+            )
+            return None
+        return {hour_key: hours, minute_key: minutes}
+
     async def _async_set_status_on_off(self, attribute_key: str, turn_on: bool) -> None:
         command = self._command_on if turn_on else self._command_off
+
+        pending_payload = None
+        if self._pending_time_key:
+            if turn_on:
+                # Arming must carry the start time in the same frame as the
+                # flag; abort (and let HA revert the switch) when unusable.
+                pending_payload = self._build_pending_payload()
+                if pending_payload is None:
+                    return
+            else:
+                # Cancel also discards an unapplied pick.
+                self.coordinator.clear_pending_start(self._pending_time_key)
+
         if isinstance(command, dict):
+            if pending_payload:
+                command = {**command, **pending_payload}
             await self.coordinator.async_set_control(command)
             return
         value = self._rationale[int(turn_on)]
@@ -120,6 +194,8 @@ class MideaSwitchEntity(MideaBaseEntity, SwitchEntity):
         if isinstance(self._command, dict):
             merged_command.update(self._command)
         merged_command[self._control_key] = value
+        if pending_payload:
+            merged_command.update(pending_payload)
 
         for attr in self._include_current:
             current_value = self._get_nested_value(attr)

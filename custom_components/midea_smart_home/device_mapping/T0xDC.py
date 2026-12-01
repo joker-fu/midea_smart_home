@@ -249,15 +249,20 @@ DEVICE_MAPPING = {
     "38207821": {
         "rationale": ["off", "on"],
         "entities": {
-            # App-style delayed start: user picks a target clock time; time.py
-            # converts it to a minute duration (wrapping past midnight) and
-            # merges appointment=1 so both TLVs travel in the same frame.
+            # Appointment start time: the device delay counts to the program
+            # START. Picking a time only parks a pending value; the
+            # appointment switch arms it. The dryer control frame is TLV
+            # based, so only listed keys travel.
             Platform.TIME: {
                 "appointment_time": {
                     "translation_key": "appointment_start_time",
+                    "time_mode": "start",
                     "target_keys": {"duration": "appointment_time"},
-                    "time_mode": "convert",
-                    "command": {"appointment": 1},
+                    # The Lua maps the "start" string to TLV 0x02 = 1, the
+                    # same command the app sends after setting the delay.
+                    "command": {"appointment": 1, "control_status": "start"},
+                    "armed_key": "appointment",
+                    "armed_on": 1,
                 },
             },
             Platform.LOCK: {
@@ -268,11 +273,18 @@ DEVICE_MAPPING = {
             },
             Platform.SWITCH: {
                 "appointment": {
-                    # ON re-arms with the device's current delay (include_current);
-                    # OFF cancels and clears the stored delay.
+                    # ON arms with the pending start time (or the device's
+                    # current delay) plus the start command the app sends
+                    # after setting the delay; OFF cancels and clears.
                     "translation_key": "appointment_switch",
                     "rationale": [0, 1],
-                    "include_current": ["appointment_time"]
+                    "command_on": {"appointment": 1, "control_status": "start"},
+                    # Cancel: clear the flag AND pause — once armed the machine
+                    # sits in its delay state, and a flag-only frame leaves the
+                    # countdown running (the machine's own delay_pause state).
+                    "command_off": {"appointment": 0, "control_status": "pause"},
+                    "pending_time_key": "appointment_time",
+                    "pending_fields": {"duration": "appointment_time"}
                 },
                 "power": {
                     "device_class": SwitchDeviceClass.SWITCH

@@ -417,26 +417,35 @@ DEVICE_MAPPING = {
                     "condition": {"not_in": ["mode", ["soak_wash", "fast_wash"]]},
                 },
             },
-            # App-style delayed start: user picks a target clock time; time.py
-            # converts it to an order duration (wrapping past midnight) and
-            # merges work_status=order so the Lua writes the time bytes.
+            # Appointment start time: the device order delay counts to the
+            # program START. Picking a time only parks a pending value; the
+            # appointment switch arms it.
             Platform.TIME: {
                 "appointment_time": {
                     "translation_key": "appointment_start_time",
+                    "time_mode": "start",
                     "target_keys": {"hour": "order_set_hour", "minute": "order_set_min"},
-                    "time_mode": "convert",
                     "command": {"work_status": "order"},
+                    "armed_key": "work_status",
+                    "armed_on": "order",
+                    "duration_key": "order_set_time",
                 },
             },
             Platform.SWITCH: {
                 "appointment": {
-                    # Armed = work_status "order". ON re-arms with the device's
-                    # current order hour/min (include_current); OFF cancels.
+                    # Armed = work_status "order". ON arms with the pending
+                    # start time (or the device's current order hour/min).
+                    # OFF must use the dedicated cancel_order code (0x04): the
+                    # generic "cancel" shares 0x01 with power_on and does not
+                    # clear a waiting order on this model.
                     "translation_key": "appointment_switch",
                     "status_key": "work_status",
                     "control_key": "work_status",
                     "rationale": ["cancel", "order"],
-                    "include_current": ["order_set_hour", "order_set_min"]
+                    "command_on": {"work_status": "order"},
+                    "command_off": {"work_status": "cancel_order"},
+                    "pending_time_key": "appointment_time",
+                    "pending_fields": {"hour": "order_set_hour", "minute": "order_set_min"}
                 },
                 "work_status": {
                     "translation_key": "control_status",

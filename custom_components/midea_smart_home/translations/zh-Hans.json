@@ -2842,7 +2842,7 @@
         "name": "烘干存储剩余时间"
       },
       "appointment_time": {
-        "name": "预约时间"
+        "name": "预约启动延时"
       },
       "area": {
         "name": "清扫面积"
@@ -3788,9 +3788,6 @@
       "aidry": {
         "name": "智感干洗"
       },
-      "appointment_switch": {
-        "name": "预约"
-      },
       "air_remove_odor": {
         "name": "空调除菌"
       },
@@ -3805,6 +3802,9 @@
       },
       "antifreeze": {
         "name": "防冻功能"
+      },
+      "appointment_switch": {
+        "name": "预约"
       },
       "auto_deodorization": {
         "name": "自动除臭"
