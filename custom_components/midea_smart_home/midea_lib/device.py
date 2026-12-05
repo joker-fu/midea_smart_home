@@ -939,6 +939,7 @@ class MideaDevice:
 
         # Handle special logic preparation
         control = self._logic_handler.prepare_control_data(control, self._data)
+        control = self._expression_evaluator.apply_set_calculations(control)
 
         # Update local state optimistically
         now = time.time()
@@ -965,6 +966,7 @@ class MideaDevice:
             control_timeout=self._control_timeout,
             centralized=self._centralized
         )
+        control = self._expression_evaluator.apply_set_calculations(control)
 
         # Update local state optimistically
         now = time.time()
