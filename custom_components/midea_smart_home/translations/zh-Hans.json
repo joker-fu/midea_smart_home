@@ -171,6 +171,9 @@
       "air_status": {
         "name": "抑菌存储状态"
       },
+      "appointment": {
+        "name": "预约状态"
+      },
       "b3_upstair_door": {
         "name": "消毒柜门状态"
       },
@@ -254,6 +257,9 @@
       },
       "freezer_door_state": {
         "name": "冷冻门状态"
+      },
+      "freezer_icemaker_water_shortage": {
+        "name": "制冰水箱缺水"
       },
       "freezing_all_ice_status": {
         "name": "储冰盒满冰状态"
@@ -3299,6 +3305,9 @@
       "dry_time": {
         "name": "烘干时间"
       },
+      "electronic_clean_timeout": {
+        "name": "强效除菌剩余时间"
+      },
       "end_time": {
         "name": "加热结束时间"
       },
@@ -3884,6 +3893,9 @@
       "ac_dry": {
         "name": "内机防霉（干燥）"
       },
+      "add_rinse": {
+        "name": "+漂洗"
+      },
       "aidry": {
         "name": "智感干洗"
       },
@@ -4076,6 +4088,9 @@
       "fresh_air_remove_odor": {
         "name": "新风除菌"
       },
+      "fresh_anion_switch": {
+        "name": "纳米粒子护衣"
+      },
       "furnace_light": {
         "name": "炉灯"
       },
@@ -4123,6 +4138,9 @@
       },
       "leak_water_protection": {
         "name": "漏水保护"
+      },
+      "left_flexzone_power": {
+        "name": "速冷冰鲜室电源"
       },
       "light": {
         "name": "灯光"
@@ -4245,6 +4263,9 @@
         "name": "高温杀菌提醒"
       },
       "silence_set_state": {
+        "name": "静音"
+      },
+      "silent": {
         "name": "静音"
       },
       "silent_mode": {

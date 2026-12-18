@@ -171,6 +171,9 @@
       "air_status": {
         "name": "Antibacterial Storage Status"
       },
+      "appointment": {
+        "name": "Appointment Status"
+      },
       "b3_upstair_door": {
         "name": "Upstair Door"
       },
@@ -254,6 +257,9 @@
       },
       "freezer_door_state": {
         "name": "Freezer Door State"
+      },
+      "freezer_icemaker_water_shortage": {
+        "name": "Ice Maker Water Shortage"
       },
       "freezing_all_ice_status": {
         "name": "Freezing All Ice Status"
@@ -3299,6 +3305,9 @@
       "dry_time": {
         "name": "Dry Time"
       },
+      "electronic_clean_timeout": {
+        "name": "Strong Sterilization Remaining Time"
+      },
       "end_time": {
         "name": "Heating End Time"
       },
@@ -3884,6 +3893,9 @@
       "ac_dry": {
         "name": "Indoor Unit Anti-mold (Drying)"
       },
+      "add_rinse": {
+        "name": "Extra Rinse"
+      },
       "aidry": {
         "name": "AI Dry"
       },
@@ -4076,6 +4088,9 @@
       "fresh_air_remove_odor": {
         "name": "Fresh Air Remove Odor"
       },
+      "fresh_anion_switch": {
+        "name": "Nano Fresh Anion"
+      },
       "furnace_light": {
         "name": "Furnace Light"
       },
@@ -4123,6 +4138,9 @@
       },
       "leak_water_protection": {
         "name": "Leak Water Protection"
+      },
+      "left_flexzone_power": {
+        "name": "Flex Zone Power"
       },
       "light": {
         "name": "Light"
@@ -4246,6 +4264,9 @@
       },
       "silence_set_state": {
         "name": "Silence"
+      },
+      "silent": {
+        "name": "Silent"
       },
       "silent_mode": {
         "name": "Silent Mode"
