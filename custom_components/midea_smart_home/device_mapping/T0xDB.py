@@ -2424,6 +2424,16 @@ DEVICE_MAPPING = {
                         "l4": {"detergent": "5"}
                     }
                 },
+                "softener": {
+                    "options": {
+                        "off": {"softener": "0"},
+                        "auto": {"softener": "1"},
+                        "l1": {"softener": "2"},
+                        "l2": {"softener": "3"},
+                        "l3": {"softener": "4"},
+                        "l4": {"softener": "5"}
+                    }
+                },
                 "temperature": {
                     "options": {
                         "cold_water": {"temperature": "0"},
