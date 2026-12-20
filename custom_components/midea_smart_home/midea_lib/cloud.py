@@ -1150,6 +1150,7 @@ LUA_DOWNLOAD_ALLOWED_HOSTS = (
     "midea.com",
     "midea.cn",
     "midea-file.oss-cn-hangzhou.aliyuncs.com",
+    "m-apps.oss-cn-shenzhen.aliyuncs.com"
 )
 # Hard cap on downloaded Lua size to prevent memory-exhaustion DoS.
 LUA_DOWNLOAD_MAX_BYTES = 1 * 1024 * 1024
