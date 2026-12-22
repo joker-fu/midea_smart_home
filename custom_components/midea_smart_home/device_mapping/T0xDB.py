@@ -2434,6 +2434,24 @@ DEVICE_MAPPING = {
                         "l4": {"softener": "5"}
                     }
                 },
+                "dehydration_time": {
+                    "options": {
+                        "8_mins": {"dehydration_time": 0},
+                        "9_mins": {"dehydration_time": 1},
+                        "10_mins": {"dehydration_time": 2},
+                        "11_mins": {"dehydration_time": 3},
+                        "12_mins": {"dehydration_time": 4}
+                    }
+                },
+                "wash_time": {
+                    "options": {
+                        "l1": {"wash_time": 0},
+                        "l2": {"wash_time": 1},
+                        "l3": {"wash_time": 2},
+                        "l4": {"wash_time": 3},
+                        "l5": {"wash_time": 4}
+                    }
+                },
                 "temperature": {
                     "options": {
                         "cold_water": {"temperature": "0"},
