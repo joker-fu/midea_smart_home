@@ -1813,9 +1813,11 @@
       "ice_making_function": {
         "name": "制冰功能",
         "state": {
+          "big": "大冰",
           "normal_ice_making": "常规制冰",
           "off": "关闭",
-          "rapid_ice_making": "急速制冰"
+          "rapid_ice_making": "急速制冰",
+          "small": "小冰"
         }
       },
       "injector_position_normal": {
@@ -2987,6 +2989,9 @@
       "air_left_hour": {
         "name": "烘干存储剩余时间"
       },
+      "alarm_status_identifier": {
+        "name": "告警状态"
+      },
       "appointment_time": {
         "name": "预约启动延时"
       },
@@ -4021,6 +4026,9 @@
       "child_lock_switch": {
         "name": "童锁"
       },
+      "cleaning_switch": {
+        "name": "清洁"
+      },
       "cold_water": {
         "name": "零冷水单次循环"
       },
@@ -4134,6 +4142,9 @@
       },
       "follow_body_sense": {
         "name": "随身感"
+      },
+      "forced_deice_switch": {
+        "name": "强制除冰"
       },
       "freezing_light_open_chose": {
         "name": "氛围灯功能"
