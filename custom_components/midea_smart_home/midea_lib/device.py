@@ -793,29 +793,31 @@ class MideaDevice:
                             self._data = new_data
                             self._notify_update()
                         self._update_d9_alternate_polling(status)
-                        return
-                    if data_type != '03db':
-                        return
-                elif data_type not in ('03db', '04db'):
                     return
 
                 # Push-driven models also accept 04db pushes; poll-only
                 # models only accept 03db poll responses.
+                if data_type not in ('03db', '04db'):
+                    return
                 if data_type == '04db' and not self._d9_push_driven:
                     return
 
-                # The payload's own db_location is authoritative: a poll
-                # reply and a push can interleave, so a mismatched pending
-                # location must not discard a valid drum status (it would
-                # leave that drum unknown after a restart/reload).
                 db_location = status.get("db_location")
-                if db_location is None:
-                    db_location = poll_location
                 drum_names = [
                     name for name, loc in self._d9_drum_locations.items()
                     if loc == db_location
                 ]
+                # Poll responses must match the queried drum; 04db pushes
+                # and push-driven 03db responses are matched by their own
+                # db_location (a slow response may arrive after the next
+                # query overwrote the pending location).
                 if not drum_names:
+                    return
+                if (
+                    data_type == '03db'
+                    and not self._d9_push_driven
+                    and db_location != poll_location
+                ):
                     return
 
                 db_position = status.get('db_position')

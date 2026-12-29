@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, minimum-scale=1.0, user-scalable=0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge, chrome=1">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" type="text/css" href="./css/reset.css">
+<link rel="stylesheet" type="text/css" href="./css/app.css?version=202608041630">
+<link rel="stylesheet" type="text/css" href="./css/video-modal.css?version=202608041500">
+<link rel="stylesheet" type="text/css" href="./css/landscape.css?version=202608041500">
+<link rel="icon" href="./image/favicon.ico" type="image/x-icon" />
+<title>美的美居 App</title>
+<script type="text/javascript">
+        (function () {
+            var docEl = document.documentElement,
+                evt = "onorientationchange" in window ? "orientationchange" : "resize",
+                fn = function () {
+                    var width = docEl.getBoundingClientRect().width;
+                    if (width >= 750) {
+                        width = 750;
+                    }
+                    width && (docEl.style.fontSize = width / 10 + 'px');
+                };
+            window.addEventListener(evt, fn, false);
+            window.addEventListener('pageshow', function (ev) {
+                ev = window.event || ev;
+                if (!ev.persisted) {
+                    fn()
+                }
+            }, false);
+            document.addEventListener("DOMContentLoaded", fn, false);
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener('resize', function () {
+                    fn();
+                });
+            }
+        })()
+    </script>
+</head>
+<body>
+<div id="app">
+<div class="page-content">
+<div class="section section-banner">
+<img class="banner-img" src="./image/banner.png" alt="banner">
+<img class="greet-img" src="./image/greet.png" alt="打招呼">
+<img class="greeting-img" src="./image/greeting.png" alt="打招呼中">
+</div>
+<div class="section section-video-grid">
+<div class="video-grid-2col"></div>
+</div>
+<div class="section section-video-list">
+<div class="video-list-1col"></div>
+</div>
+<div class="section section-image" style="margin-top: -0.43rem;">
+<img class="section-img" src="./image/rights.png" alt="更多精彩">
+</div>
+</div>
+<div class="download">
+<div class="download-btn">
+<img class="slide-img" src="./image/download.png" alt="图片不存在">
+</div>
+<div class="download-wx-btn">
+<div class="download-app">
+<wx-open-launch-app id="launch-btn" appid="wxfe4c47e7e4e7f24c" extinfo="" style="width: 268px;height: 59px">
+<script type="text/wxtag-template">
+                            <style>
+                                .download-btn-inner {
+                                    width: 250px;
+                                    height: 44px;
+                                    border: none;
+                                    background: none;
+                                    padding: 0;
+                                }
+                                .download-btn-inner img {
+                                    width: 100%;
+                                    height: 100%;
+                                }
+                            </style>
+                            <button class="download-btn-inner">
+                            </button>
+                        </script>
+</wx-open-launch-app>
+</div>
+</div>
+<div class="download-hint">查看<a href="http://qrcode.midea.com/AboutApp/lawPolicy.html">《隐私条款》</a><a href="http://qrcode.midea.com/test/AboutApp/permission.html">《权限信息》</a></div>
+<div class="author">美的智慧家居科技有限公司</div>
+</div>
+<div class="mask">
+<div class="openBrowser"></div>
+</div>
+<div class="video-modal" id="videoModal">
+<div class="video-modal-close" id="videoModalClose"><span class="video-modal-close-icon"></span></div>
+<div class="video-modal-body">
+<div class="video-modal-player-wrap">
+<div class="video-modal-loading" id="videoModalLoading">
+<img class="video-modal-loading-img" src="./image/loading_video.png"></img>
+</div>
+<video id="videoModalPlayer" controls controlsList="nofullscreen" playsinline webkit-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x5-video-player-enable-auto-rotate="false" x5-playsinline></video>
+</div>
+</div>
+</div>
+</div>
+<script>
+            (function () {
+                // 仅当URL中包含eruda=true时加载调试器
+                var hostname = window.location.hostname;
+                var isLocalhost = /localhost|127\.0\.0\.1/i.test(hostname);
+                // 2. 检测是否为纯 IP 访问（IPv4）
+                var isIp = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(hostname);
+                if (!!~window.location.href.indexOf('/test') || !!~window.location.href.indexOf('-sit') || isLocalhost || isIp) {
+
+                    var script = document.createElement('script');
+                    script.src = '//cdn.jsdelivr.net/npm/eruda@2.4.1/eruda.min.js';
+                    script.onload = function () {
+                        eruda.init({
+                            tool: ['console', 'elements', 'network', 'resources'],
+                            defaults: { displaySize: 50, transparency: 0.9 }
+                        });
+                        var style = document.createElement('style');
+                        style.textContent = '#eruda{z-index:999999!important;}';
+                        document.head.appendChild(style);
+                    };
+                    document.body.appendChild(script);
+                }
+            })();
+    </script>
+<script type="text/javascript" src="https://res2.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+<script>
+        (function (win, export_obj) {
+            win['TeaAnalyticsObject'] = export_obj;
+            if (!win[export_obj]) {
+                function _collect() {
+                    _collect.q.push(arguments);
+                }
+                _collect.q = _collect.q || [];
+                win[export_obj] = _collect;
+            }
+            win[export_obj].l = +new Date();
+        })(window, 'collectEvent');
+    </script>
+<script async src="https://sf1-scmcdn-tos.pstatp.com/goofy/log-sdk/collect/collect-autotrack-rangers-v4.1.43.js"></script>
+<script type="text/javascript" src="./js/lib/zepto.min.js"></script>
+<script type="text/javascript" src="./js/main/video-modal.js?version=202608041500"></script>
+<script type="text/javascript" src="./js/data/fallback-articles.js?version=202608041500"></script>
+<script type="text/javascript" src="./js/main/index.js?version=202608050900"></script>
+</body>
+</html>

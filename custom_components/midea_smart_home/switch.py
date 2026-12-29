@@ -15,6 +15,8 @@ from .time import build_start_delay
 
 from .midea_lib.logger import prefix_logger
 
+from .midea_lib.logger import prefix_logger
+
 _LOGGER = logging.getLogger(__name__)
 _LOGGER = prefix_logger(_LOGGER, "[entity]")
 

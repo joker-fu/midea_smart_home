@@ -1,0 +1,1247 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:sharedUserId="com.midea.ai.appliances" android:versionCode="661" android:versionName="11.6.20.2" android:compileSdkVersion="33" android:compileSdkVersionCodename="13" package="com.midea.ai.appliances" platformBuildVersionCode="33" platformBuildVersionName="13">
+  <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="30"/>
+  <queries>
+    <intent>
+      <action android:name="android.media.action.IMAGE_CAPTURE"/>
+    </intent>
+    <provider android:authorities="IntelligentIntent"/>
+    <package android:name="com.android.creator"/>
+    <package android:name="com.mdid.msa"/>
+    <package android:name="com.samsung.android.deviceidservice"/>
+    <package android:name="com.coolpad.deviceidsupport"/>
+    <package android:name="com.heytap.openid"/>
+    <package android:name="com.tencent.mm"/>
+    <package android:name="com.tencent.mobileqq"/>
+    <intent>
+      <action android:name="android.intent.action.MAIN"/>
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW"/>
+    </intent>
+    <intent>
+      <action android:name="com.hihonor.push.action.BIND_PUSH_SERVICE"/>
+    </intent>
+    <package android:name="com.meizu.cloud"/>
+    <package android:name="com.huawei.android.pushagent"/>
+    <intent>
+      <action android:name="com.huawei.hms.core.aidlservice"/>
+    </intent>
+    <intent>
+      <action android:name="com.huawei.hms.core"/>
+    </intent>
+    <package android:name="com.huawei.works"/>
+  </queries>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+  <uses-permission android:name="android.permission.CAMERA" android:required="true"/>
+  <uses-permission android:name="android.permission.FLASHLIGHT"/>
+  <uses-permission android:name="android.permission.VIBRATE"/>
+  <uses-permission android:name="android.permission.NFC"/>
+  <uses-permission android:name="android.permission.TRANSMIT_IR"/>
+  <uses-permission android:name="android.permission.BLUETOOTH"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED"/>
+  <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+  <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+  <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
+  <uses-permission android:name="android.permission.RECEIVE_USER_PRESENT"/>
+  <uses-permission android:name="android.permission.WAKE_LOCK"/>
+  <uses-permission android:name="android.permission.RESTART_PACKAGES"/>
+  <uses-permission android:name="android.permission.REORDER_TASKS"/>
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+  <uses-permission android:name="com.xiaomi.permission.AUTH_SERVICE"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <uses-feature android:name="android.hardware.camera" android:required="true"/>
+  <uses-feature android:name="android.hardware.camera.autofocus" android:required="true"/>
+  <uses-feature android:name="android.software.leanback" android:required="false"/>
+  <uses-feature android:name="android.hardware.telephony" android:required="false"/>
+  <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
+  <uses-feature android:name="android.hardware.location.gps" android:required="false"/>
+  <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+  <permission android:name="midea.permission.CHECK" android:protectionLevel="0x00000002" android:permissionGroup="android.permission-group.SYSTEM_TOOLS"/>
+  <uses-feature android:glEsVersion="0x00020000" android:required="true"/>
+  <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"/>
+  <uses-permission android:name="android.permission.GET_PACKAGE_SIZE"/>
+  <uses-permission android:name="Android.permission.MODIFY_AUDIO_SETTINGS"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+  <supports-screens android:anyDensity="true" android:smallScreens="true" android:normalScreens="true" android:largeScreens="true" android:xlargeScreens="true"/>
+  <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS"/>
+  <uses-feature android:name="android.hardware.Camera"/>
+  <uses-permission android:name="android.permission.GET_TASKS"/>
+  <uses-permission android:name="com.midea.business.netconfig.permission.JPUSH_MESSAGE"/>
+  <uses-permission android:name="android.permission.AUTHENTICATE_ACCOUNTS"/>
+  <uses-permission android:name="android.permission.CHANGE_CONFIGURATION"/>
+  <permission android:name="com.midea.ai.appliances.permission.JPUSH_MESSAGE" android:protectionLevel="0x00000002"/>
+  <uses-permission android:name="com.midea.ai.appliances.permission.JPUSH_MESSAGE"/>
+  <uses-permission android:name="Android.permission.WRITE_EXTERNAL_STORAGE"/>
+  <uses-permission android:name="com.android.launcher.permission.READ_SETTINGS"/>
+  <uses-permission android:name="android.permission.BROADCAST_STICKY"/>
+  <uses-permission android:name="android.hardware.sensor.accelerometer"/>
+  <uses-permission android:name="android.permission.USE_CREDENTIALS"/>
+  <uses-permission android:name="android.permission.MANAGE_ACCOUNTS"/>
+  <uses-permission android:name="android.permission.READ_CALENDAR"/>
+  <uses-permission android:name="android.permission.WRITE_CALENDAR"/>
+  <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT"/>
+  <uses-feature android:name="android.hardware.nfc.hce"/>
+  <uses-permission android:name="org.simalliance.openmobileapi.SMARTCARD"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <uses-permission android:name="com.asus.msa.SupplementaryDID.ACCESS"/>
+  <uses-permission android:name="freemme.permission.msa"/>
+  <uses-permission android:name="android.permission.CAPTURE_VIDEO_OUTPUT"/>
+  <uses-permission android:name="android.permission.CAPTURE_SECURE_VIDEO_OUTPUT"/>
+  <uses-permission android:name="android.permission.PERMISSIONS_STORAGE"/>
+  <permission android:name="com.midea.ai.appliances.manual.dump" android:protectionLevel="0x00000002"/>
+  <uses-permission android:name="com.midea.ai.appliances.manual.dump"/>
+  <permission android:name="com.midea.ai.appliances.backtrace.warmed_up" android:protectionLevel="0x00000002"/>
+  <uses-permission android:name="com.midea.ai.appliances.backtrace.warmed_up"/>
+  <permission android:name="com.midea.ai.appliances.matrix.permission.PROCESS_SUPERVISOR" android:protectionLevel="0x00000002"/>
+  <uses-permission android:name="com.midea.ai.appliances.matrix.permission.PROCESS_SUPERVISOR"/>
+  <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
+  <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+  <uses-permission android:name="com.huawei.android.launcher.permission.CHANGE_BADGE"/>
+  <uses-permission android:name="com.coloros.mcs.permission.RECIEVE_MCS_MESSAGE"/>
+  <uses-permission android:name="com.heytap.mcs.permission.RECIEVE_MCS_MESSAGE"/>
+  <uses-permission android:name="com.vivo.notification.permission.BADGE_ICON"/>
+  <uses-permission android:name="com.vivo.abe.permission.launcher.notification.num"/>
+  <uses-permission android:name="com.meizu.flyme.push.permission.RECEIVE"/>
+  <permission android:name="com.midea.ai.appliances.push.permission.MESSAGE" android:protectionLevel="0x00000002"/>
+  <uses-permission android:name="com.midea.ai.appliances.push.permission.MESSAGE"/>
+  <uses-permission android:name="com.meizu.c2dm.permission.RECEIVE"/>
+  <permission android:name="com.midea.ai.appliances.permission.C2D_MESSAGE" android:protectionLevel="0x00000002"/>
+  <uses-permission android:name="com.midea.ai.appliances.permission.C2D_MESSAGE"/>
+  <uses-permission android:name="com.hihonor.android.launcher.permission.CHANGE_BADGE"/>
+  <uses-feature android:name="android.hardware.bluetooth_le" android:required="true"/>
+  <permission android:label="@7F11018B" android:name="com.midea.ai.appliances.AGOO" android:protectionLevel="0x00000002" android:description="@7F11018A"/>
+  <uses-permission android:name="com.midea.ai.appliances.AGOO"/>
+  <permission android:name="com.midea.ai.appliances.permission.MIPUSH_RECEIVE" android:protectionLevel="0x00000002"/>
+  <uses-permission android:name="com.midea.ai.appliances.permission.MIPUSH_RECEIVE"/>
+  <uses-permission android:name="com.meizu.flyme.permission.PUSH"/>
+  <permission android:label="@7F11015C" android:name="com.midea.ai.appliances.ACCS" android:protectionLevel="0x00000002" android:description="@7F11015B"/>
+  <uses-permission android:name="com.midea.ai.appliances.ACCS"/>
+  <permission android:name="com.midea.ai.appliances.permission.PROCESS_PUSH_MSG" android:protectionLevel="0x00000002"/>
+  <permission android:name="com.midea.ai.appliances.permission.PUSH_PROVIDER" android:protectionLevel="0x00000002"/>
+  <permission android:name="com.midea.ai.appliances.permission.PUSH_WRITE_PROVIDER" android:protectionLevel="0x00000002"/>
+  <uses-permission android:name="com.midea.ai.appliances.permission.PROCESS_PUSH_MSG"/>
+  <uses-permission android:name="com.midea.ai.appliances.permission.PUSH_PROVIDER"/>
+  <uses-permission android:name="com.hihonor.push.permission.READ_PUSH_NOTIFICATION_INFO"/>
+  <application android:theme="@7F120015" android:label="@7F1101C1" android:icon="@7F0E0003" android:name="com.midea.meiju.MeiJuHotfixApplication" android:persistent="true" android:screenOrientation="7" android:allowBackup="false" android:hardwareAccelerated="true" android:largeHeap="true" android:supportsRtl="true" android:usesCleartextTraffic="true" android:networkSecurityConfig="@7F15000D" android:roundIcon="@7F0E0003" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:requestLegacyExternalStorage="true">
+    <activity android:theme="@7F120206" android:name="com.midea.meiju.welcome.WelcomeActivityMeiJu" android:screenOrientation="7" android:configChanges="0x00000200">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+      <meta-data android:name="android.notch_support" android:value="true"/>
+      <meta-data android:name="android.app.shortcuts" android:resource="@7F150010"/>
+    </activity>
+    <activity android:theme="@7F1204E3" android:name="com.midea.meiju.router.ShortcutMenuLaunchActivity" android:launchMode="2"/>
+    <activity android:theme="@7F120206" android:name="com.midea.meiju.welcome.permission.LaunchPermissionActivity" android:exported="true" android:launchMode="1" android:screenOrientation="7"/>
+    <activity android:theme="@7F120019" android:name="com.midea.meiju.main.MainActivity" android:launchMode="2" android:screenOrientation="7" android:configChanges="0x00000DA0" android:windowSoftInputMode="0x00000003">
+      <intent-filter>
+        <action android:name="com.midea.meiju.action.Main"/>
+        <category android:name="com.midea.meiju.action.category"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F120018" android:name="com.midea.meiju.main.MainActivityForElder" android:launchMode="2" android:screenOrientation="7" android:configChanges="0x000004A0" android:windowSoftInputMode="0x00000003">
+      <intent-filter>
+        <action android:name="com.midea.meiju.action.Main"/>
+        <category android:name="com.midea.meiju.action.category"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:name="com.midea.meiju.main.ElderModeSwitchActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.meiju.main.AboutActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.iot.TestIotVideoActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120018" android:name="com.midea.meiju.router.OuterLinkLaunchActivity" android:launchMode="2" android:screenOrientation="7">
+      <intent-filter>
+        <data android:scheme="meiju" android:host="com.midea.meiju" android:path="/main"/>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+      <intent-filter>
+        <data android:scheme="midea-meiju" android:host="com.midea.meiju" android:path="/main"/>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1204E3" android:label=" " android:name="com.midea.meiju.scene.ShortcutLauncherActivity" android:exported="true" android:taskAffinity="com.example.smarthome.sceneshortcut" android:launchMode="2" android:configChanges="0x00000DB0">
+      <intent-filter>
+        <action android:name="com.midea.meiju.scene.shortcutLauncher"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F120018" android:label=" " android:name="com.midea.meiju.nfc.NfcLaunchActivity" android:launchMode="2" android:screenOrientation="7" android:configChanges="0x00000200">
+      <intent-filter>
+        <action android:name="android.nfc.action.NDEF_DISCOVERED"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:scheme="https" android:host="i.msmartlife.com"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.nfc.action.NDEF_DISCOVERED"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:scheme="meiju"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.nfc.action.TECH_DISCOVERED"/>
+        <data android:scheme="https" android:host="i.msmartlife.com"/>
+      </intent-filter>
+      <meta-data android:name="android.nfc.action.TECH_DISCOVERED" android:resource="@7F15000E"/>
+      <intent-filter>
+        <action android:name="android.nfc.action.TAG_DISCOVERED"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:scheme="https" android:host="i.msmartlife.com"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1204E3" android:label=" " android:name="com.midea.meiju.router.AppWidgetLauncherActivity" android:exported="true" android:launchMode="2" android:configChanges="0x00000DB0">
+      <intent-filter>
+        <action android:name="com.midea.meiju.appwidget.appwidgetLauncher"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F120018" android:name="com.midea.meiju.router.MusicAuthLauncherActivity" android:launchMode="2" android:screenOrientation="7">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:scheme="midea-meiju" android:host="com.midea.meiju" android:path="/music_auth"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F120015" android:name="com.midea.meiju.deviceOpen.plugin.PluginLoadingActivity" android:screenOrientation="7" android:configChanges="0x00000DA0"/>
+    <provider android:name="androidx.core.content.FileProvider" android:exported="false" android:authorities="com.midea.ai.appliances.fileprovider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F150007"/>
+    </provider>
+    <provider android:name="com.blankj.utilcode.util.UtilsFileProvider" android:exported="false" android:authorities="com.midea.ai.appliances.utilcode.fileprovider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F15001A"/>
+    </provider>
+    <provider android:name="com.tencent.qcloud.tuicore.util.TUIFileProvider" android:exported="false" android:authorities="com.midea.ai.appliances.tuicore.fileprovider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F150008"/>
+    </provider>
+    <receiver android:name="com.taobao.accs.EventReceiver" android:enabled="false" android:exported="false" android:process="@7F1101A8"/>
+    <service android:name="com.midea.hotfix.service.TinkerResultService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
+    <meta-data android:name="com.baidu.lbsapi.API_KEY" android:value="@7F1101B9"/>
+    <meta-data android:name="APP_TYPE" android:value="0x00000000"/>
+    <meta-data android:name="BaiduMobAd_STAT_ID" android:value="3ace23191f"/>
+    <meta-data android:name="BaiduMobAd_ONLY_WIFI" android:value="false"/>
+    <meta-data android:name="BaiduMobAd_CELL_LOCATION" android:value="true"/>
+    <meta-data android:name="BaiduMobAd_GPS_LOCATION" android:value="true"/>
+    <meta-data android:name="BaiduMobAd_WIFI_LOCATION" android:value="true"/>
+    <meta-data android:name="TINKER_ID" android:value="11.6.20.2_0731-18-15-19_6815fe21"/>
+    <meta-data android:name="SYMBOL_TABLE_UUID" android:value="11.6.20.2_2026-07-31-18-15-19_6815fe21"/>
+    <activity android:theme="@7F120286" android:name="com.midea.meiju.thirdauth.ThirdDevAuthActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120333" android:name="com.meiju.weex.meiyun.IndexActivity" android:exported="false" android:screenOrientation="7" android:configChanges="0x00000DA0" android:windowSoftInputMode="0x00000002">
+      <intent-filter>
+        <action android:name="com.midea.meiju.action.weexpage"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="com.midea.meiju.action.category"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F120333" android:name="com.meiju.weex.meiyun.UnspecifiedWeexActivity" android:exported="false" android:screenOrientation="-1" android:configChanges="0x00000DA0" android:windowSoftInputMode="0x00000002">
+      <intent-filter>
+        <action android:name="com.midea.meiju.action.unspecified_weexpage"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="com.midea.meiju.action.category"/>
+      </intent-filter>
+    </activity>
+    <activity android:name="com.alipay.sdk.app.H5PayActivity" android:exported="false" android:screenOrientation="3" android:configChanges="0x000000E0" android:windowSoftInputMode="0x00000012"/>
+    <activity android:theme="@7F1204E4" android:name="com.meiju.weex.meiyun.other.TranslucentWeexActivity" android:configChanges="0x000006A0"/>
+    <activity android:theme="@7F1204E5" android:name="com.meiju.weex.meiyun.other.AiWeexActivity" android:launchMode="2" android:configChanges="0x00000EA0"/>
+    <activity android:theme="@7F120494" android:name="com.midea.service.weex.component.video.LandscapeVideoActivity" android:screenOrientation="0" android:configChanges="0x00001DA0"/>
+    <activity android:theme="@7F120494" android:name="com.midea.service.weex.ipc.component.video.LandscapeVideoActivityForIpc" android:screenOrientation="0" android:configChanges="0x00001DA0"/>
+    <receiver android:label="@7F110FA3" android:name="com.midea.service.weex.widget.XMAIAppWidgetProvider" android:exported="false">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@7F15000B"/>
+    </receiver>
+    <activity android:name="com.midea.business.cookbook.recipehomepage.activity.RecipeCenterActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.recipesearchcategories.activity.ThemeRecipeActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.recipesearchcategories.activity.ThemeItemRecipeActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.cookbook.comprehensive.activity.CookbookSearchActivity" android:screenOrientation="7" android:configChanges="0x00000480" android:windowSoftInputMode="0x00000034"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.cookbook.comprehensive.activity.NutritionBasicSettingActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.cookbook.comprehensive.activity.NutritionSettingMainActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.cookbook.comprehensive.activity.SetFavouriteFoodActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.cookbook.comprehensive.activity.SetTasteActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120017" android:name="com.midea.business.cookbook.cloudricestore.activity.CloudRiceStoreScanResultActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:theme="@7F120017" android:name="com.midea.business.cookbook.cloudricestore.activity.CloudRiceStoreManageActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:theme="@7F120454" android:name="com.midea.business.cookbook.cloudricestore.activity.CloudRiceStoreSearchActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:theme="@7F120017" android:name="com.midea.business.cookbook.cloudricestore.activity.CloudRiceStoreScanActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:theme="@7F120017" android:name="com.midea.business.cookbook.microwave.activity.MicrowaveScanActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:theme="@7F120017" android:name="com.midea.business.cookbook.microwave.activity.FoodPreviewActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:theme="@7F120017" android:name="com.midea.business.cookbook.recipeplan.activity.RecipePlanActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:theme="@7F120017" android:name="com.midea.business.cookbook.recipeplan.activity.MyPlanActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120017" android:name="com.midea.business.cookbook.cloudricestore.activity.RefrigeratorScanActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.cookbook.comprehensive.activity.SetUnlikeFoodActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.cookbook.comprehensive.activity.SetFoodStyleActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.cookbook.comprehensive.activity.SetOtherActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120017" android:name="com.midea.business.cookbook.comprehensive.activity.SetSensitiveActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120017" android:name="com.midea.business.cookbook.comprehensive.activity.NewNutritionDetailListActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.cookbook.comprehensive.activity.SortedListCookbookActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120017" android:name="com.midea.business.cookbook.album.activity.CookbookAlbum2ndActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.cookbook.comprehensive.activity.CookbookCollectionDetailActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.comprehensive.activity.RecognizingActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.comprehensive.activity.RecognizingActivity2" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.comprehensive.activity.RecognitionResultActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.comprehensive.activity.BasketDetailActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120453" android:name="com.midea.business.cookbook.comprehensive.activity.RecognizeCorrectActivity"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.cookbook.comprehensive.activity.AlbumRecipeQueryActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.comprehensive.activity.AppointmentActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.cookbook.comprehensive.activity.CookbookSimpleSearchActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.comprehensive.activity.RecipeRecommendActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.comprehensive.activity.MultiRecognizedResultActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.comprehensive.activity.RecommendedDailyActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120017" android:name="com.midea.business.cookbook.talentrecommend.activity.PublishCookWorkActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.recipesworks.activity.RecipesWorksListActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.recipesworks.activity.RecipeWorkDetailActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.recipesworks.activity.DryingRecipesActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120451" android:name="com.midea.business.cookbook.comment.activity.CommentActivity" android:screenOrientation="3" android:windowSoftInputMode="0x00000014"/>
+    <activity android:name="com.midea.business.cookbook.comprehensive.activity.ScreenResultActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120452" android:name="com.midea.business.cookbook.comment.activity.RecipesDetailCommentActivity" android:windowSoftInputMode="0x00000010"/>
+    <activity android:name="com.midea.business.cookbook.comment.activity.DetailSecondCommentActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.recipesworks.activity.RecipesEditNotesActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000003"/>
+    <activity android:name="com.midea.business.cookbook.recipesworks.activity.ReportActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.recipesworks.activity.ReportDetailActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.detail.activity.CookbookDetailActivity" android:screenOrientation="7" android:configChanges="0x000004A0" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.cookbook.video.activity.NewVideoActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:name="com.midea.business.cookbook.comprehensive.activity.NewFoodListActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.search.activity.ScreenLabelResultActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.search.activity.NewScreenResultActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.device.activity.DeviceRecipesListActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.device.activity.DeviceGoodsActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.comprehensive.activity.ExclusiveIntelligentRecipeActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120458" android:name="com.midea.business.cookbook.recipesearchcategories.activity.RecipeSearchCategoriesActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.recipesearchcategories.activity.RecipeSearchCategoriesAlbumLabelActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.recipehomepage.activity.AllOperateBannerListActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.recipehomepage.activity.ToadyRecommondActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.comprehensive.activity.CookbookActivityTest" android:screenOrientation="7"/>
+    <activity android:theme="@7F120124" android:name="com.midea.business.cookbook.mint.activity.FoodClassificationActivity"/>
+    <activity android:name="com.midea.business.cookbook.mint.activity.FoodDetailActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.mint.activity.NutritionActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120458" android:name="com.midea.business.cookbook.mint.activity.FoodImagePreviewActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.mint.activity.FoodRedAndBlackDetailActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.mint.activity.FoodRedAndBlackActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.cookbook.mint.activity.FoodBillboardActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.social.home.activity.ContentCenterActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.social.publish.activity.TopicSearchActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.social.publish.activity.TopicAllActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.publish.activity.DraftsActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.social.home.activity.FollowedDynamicsActivity"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.home.activity.CircleMemberActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.home.activity.CircleDetailsActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.home.activity.SpecialTopicActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.home.activity.NutritionistActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.publish.activity.SearchTopicActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.publish.activity.RelateCookbookActivity" android:screenOrientation="7" android:configChanges="0x000004A0" android:windowSoftInputMode="0x00000030"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.home.activity.VideoPlayActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.publish.activity.SearchCookbookActivity" android:screenOrientation="7" android:configChanges="0x000004A0" android:windowSoftInputMode="0x00000030"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.home.activity.GPreviewActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:name="com.midea.business.social.publish.activity.PublishCookWorkActivity" android:launchMode="2" android:screenOrientation="7" android:configChanges="0x000004A0" android:windowSoftInputMode="0x00000012"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.search.activity.SearchResultActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:theme="@7F1204C3" android:name="com.midea.business.social.publish.activity.PublishCircleGuideDilaogActivity"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.publish.activity.AddCategoryActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.publish.activity.ChoiceCircleActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.home.activity.TryNewProductActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F1204AE" android:name="com.midea.business.social.gift.activity.PersonLabelActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000010"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.gift.activity.MyFavoriteCoverActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.gift.activity.CoverInfoActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:theme="@7F1204B6" android:name="com.midea.business.social.gift.activity.CommentInfoActivity" android:screenOrientation="3" android:windowSoftInputMode="0x00000010"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.gift.activity.SecondCommentActivity" android:screenOrientation="3" android:windowSoftInputMode="0x00000010"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.gift.activity.SearchCoverActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000014"/>
+    <activity android:theme="@7F1204B5" android:name="com.midea.business.social.gift.activity.CommentActivity" android:screenOrientation="3" android:windowSoftInputMode="0x00000014"/>
+    <activity android:theme="@7F1204B7" android:name="com.midea.business.social.gift.activity.ColumnSendCommentActivity" android:screenOrientation="3" android:windowSoftInputMode="0x00000014"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.gift.activity.SelectionActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000030"/>
+    <activity android:name="com.midea.business.social.gift.activity.WebViewActivity"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.gift.activity.GPreviewActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.gift.activity.CoverDetailActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.gift.activity.AlbumActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.gift.activity.AllColumnActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:theme="@7F1204AF" android:name="com.midea.business.social.gift.activity.AlbumVideoActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:name="com.midea.business.social.publish.activity.AppealActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.social.gift.activity.FoldCommentActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120333" android:name="com.midea.business.mall.weex.MallWebActivity" android:exported="false" android:screenOrientation="7">
+      <intent-filter>
+        <action android:name="com.midea.meiju.action.mallweb"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="com.midea.meiju.action.category"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F120333" android:name="com.midea.business.mall.weex.PhotoDisplayActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:theme="@7F120333" android:name="com.midea.business.mall.ui.MallFragmentActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.account.UserInfoActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.account.UserInfoBigActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.settings.SettingActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.settings.LabFeaturesActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.account.SetNickNameActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.account.SetPhotoActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.account.SetSignatureActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.account.BindThirdInfoActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.device.ProofPurchaseActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.ucenter.device.ActivityInvoiceList" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.ucenter.device.ActivityOrderList" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.ucenter.device.ActivityDetailInvoice" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.ucenter.device.ActivityDetailOrder" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.ucenter.device.InvoicePdfDetail" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.ucenter.device.ProofPurchaseDetail" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.ucenter.device.PicViewerActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.ucenter.account.AccountInfoActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.account.AccountInfoBigActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.security.PrivacySecurityActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.security.PrivacySettingActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000003"/>
+    <activity android:name="com.midea.business.ucenter.feedback.FeedBackActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000010"/>
+    <activity android:name="com.midea.business.ucenter.feedback.ProblemTypeActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.collect.CollectActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000030"/>
+    <activity android:name="com.midea.business.ucenter.security.PersonalSetADActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000030"/>
+    <activity android:name="com.midea.business.ucenter.security.ClipboardSettingActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000030"/>
+    <activity android:theme="@7F120196" android:name="com.midea.business.ucenter.account.SaveUserInfoActivity"/>
+    <activity android:name="com.midea.business.ucenter.account.LoginDeviceListActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.settings.BigModeActivity" android:screenOrientation="7"/>
+    <activity android:label="存储空间管理" android:name="com.midea.business.ucenter.cache.CacheManagerActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.log.OneStepLogUploadActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.ucenter.settings.AutoFindDevSettingActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000030"/>
+    <activity android:name="com.midea.business.customer.activity.OnlineServiceActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <receiver android:name="com.midea.business.customer.event.HookPhoneReceiver" android:exported="false">
+      <intent-filter android:priority="1001">
+        <action android:name="com.midea.ai.push.common"/>
+      </intent-filter>
+    </receiver>
+    <activity android:name="com.midea.business.customer.activity.MeiJuMeetingActivity" android:launchMode="2" android:screenOrientation="7" android:fitsSystemWindows="true"/>
+    <activity android:name="com.midea.business.customer.activity.MeetingActivity" android:launchMode="2" android:screenOrientation="7" android:fitsSystemWindows="true"/>
+    <activity android:name="com.midea.business.customer.activity.MainActivity" android:launchMode="3" android:screenOrientation="7"/>
+    <service android:name="com.midea.business.customer.service.MeetingMicrophoneService" android:foregroundServiceType="0x000000C0"/>
+    <activity android:theme="@7F12047B" android:name="com.midea.business.h5.activity.WebStateActivity" android:exported="false" android:process="" android:windowSoftInputMode="0x00000012"/>
+    <activity android:name="com.midea.business.h5.activity.LeaseWebViewActivity" android:exported="false" android:process="" android:screenOrientation="7" android:windowSoftInputMode="0x00000012"/>
+    <activity android:name="com.midea.business.h5.activity.WalletActivity" android:exported="false" android:process="" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.h5.activity.WebViewActivity" android:exported="false" android:process="" android:screenOrientation="7" android:configChanges="0x000004A0" android:windowSoftInputMode="0x00000012"/>
+    <uses-library android:name="org.apache.http.legacy" android:required="false"/>
+    <activity android:theme="@7F12001C" android:name="com.midea.air.yb200.MainActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:theme="@7F12001C" android:name="com.midea.air.yb200.VideoActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:name="com.midea.ai.airconditioner.yb200.videomanager.AnfangDownloadActivity" android:exported="false" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:name="com.midea.ai.airconditioner.yb200.MainVideoActivity" android:configChanges="0x000004A0"/>
+    <activity android:name="com.midea.xiaomeibound.ui.AuthorizeWebViewActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.xiaomeibound.ui.SoundBoxPhoneCallActivity" android:configChanges="0x000004A0"/>
+    <activity android:name="com.midea.xiaomeibound.ui.TakeScreenActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.xiaomeibound.ui.CallbackActivity" android:screenOrientation="7" android:configChanges="0x00000DA0">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="meijuqqmusic"/>
+      </intent-filter>
+    </activity>
+    <activity android:name="com.midea.business.config.selecttype.HistoryBindDevicesActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.configure.DigitalControlConfigActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.enter.CheckAllConfigPermissionsActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.qrcode.IpcQrcodeActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.qrcode.SingleConfigEnterActivity" android:screenOrientation="7" android:configChanges="0x40000230"/>
+    <activity android:name="com.midea.business.config.configure.DevLoginActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.configure.MultiDeviceBindResultActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.wifi.activity.NoFindConnectingWifiActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.friend.DeviceConnectNetworkActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.auth.ComboAuthenticRightActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.wifi.activity.WifiConfigActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000004"/>
+    <activity android:name="com.midea.business.config.qrcode.QrCodeScanActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.qrcode.BarCodeScanActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.selecttype.BottomSelectorActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.qrcode.FamilyPickerActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.family.JoinFamilyActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.configure.BindDeviceConfigureActivity" android:exported="false" android:screenOrientation="7" android:configChanges="0x00000DA0" android:windowSoftInputMode="0x00000023" android:resizeableActivity="false"/>
+    <activity android:name="com.midea.business.config.enter.DeviceConfigEnterActivity" android:exported="false" android:launchMode="2" android:screenOrientation="7" android:windowSoftInputMode="0x00000003"/>
+    <activity android:name="com.midea.business.config.qrcode.DevConfigSingleScanActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.bindfail.BindDeviceFailedActivityV2" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000023"/>
+    <activity android:theme="@7F120446" android:name="com.midea.business.config.bindfail.BindDmpDeviceFailedActivityV2" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000023"/>
+    <activity android:theme="@7F120445" android:name="com.midea.business.config.bindsuccess.BindDeviceSuccessActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000022"/>
+    <activity android:name="com.midea.business.config.qrcode.QrCodeTextActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.guide.BleScanGuideActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.qrcode.QrcodeActiveDeviceActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.auth.DevAuthorizeActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.bindsuccess.ConfigDeviceSuccessWithChangeWiFiActivity" android:exported="false" android:screenOrientation="7" android:configChanges="0x00000200" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.guide.SubDeviceNormalGuideActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.gateway.SearchSubDeviceActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.gateway.MatchBleGatewayActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.gateway.SelectGatewayActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.gateway.SubDeviceSupportedGatewayActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.guide.SelectBleConfigWayActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.guide.CheckInsertWiredActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.configure.BindDeviceConnectApActivity" android:exported="false" android:launchMode="2" android:screenOrientation="7" android:configChanges="0x00000200"/>
+    <activity android:name="com.midea.business.config.configure.BindDeviceConnectWifiActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.guide.GateWaySubDeviceGuideActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.guide.BindDeviceBTScanActivity" android:exported="false" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.selecttype.OTACatalogActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.selecttype.DeviceModelSearchActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.auth.AuthenticRightActivity" android:exported="false" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.gateway.BindMiniDevicesSelectActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.near.BindDeviceDistanceActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.near.BleSearchActivity" android:exported="false" android:screenOrientation="7" android:configChanges="0x00000200"/>
+    <activity android:name="com.midea.business.config.wifi.activity.UserWifiActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.wifi.activity.WifiEditActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.guide.AddLocalDeviceGuideActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.configcommon.notify.NotificationActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.updaterouter.ScanUpdateRouterActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.updaterouter.RefreshRouterActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.guide.BindDeviceMultiGuideActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.combine.BindDeviceCombinationActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.combine.BindDeviceRecombineActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.guide.PowerOnNetworkingGuideActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.diagnosis.ui.activity.DeviceDiagnosisActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.ota.activity.OTAListActivity" android:screenOrientation="7" android:configChanges="0x00000200"/>
+    <activity android:name="com.midea.business.config.ota.activity.PluginOTAActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.ota.activity.OTAUpgradeActivity" android:screenOrientation="7" android:configChanges="0x00000200"/>
+    <activity android:name="com.midea.business.config.group.MideaBindDeviceCustomActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.dmp.MideaDmpDevicesConfigListActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.cpf.ui.CpfConfigListActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.wifi.activity.WifiSignalCheckActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.qrcode.CompoundEnterScanActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.enter.CompoundEnterActivity" android:screenOrientation="7" android:configChanges="0x00000DA0"/>
+    <activity android:name="com.midea.business.config.updaterouter.RouterDeviceListActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.updaterouter.RefreshRouterDeviceListConfigActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.updaterouter.BatchUpdateRouterActivity" android:screenOrientation="7" android:configChanges="0x00000DA0" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.config.ota.activity.AutoOtaListActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.autofind.AutoFindDeviceListConfigActivity" android:screenOrientation="7" android:configChanges="0x00000DA0" android:windowSoftInputMode="0x00000030"/>
+    <activity android:name="com.midea.business.config.autofind.AutoFindDeviceListResultActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.wifi.activity.BleDistanceWifiConfigActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.config.configure.BindDeviceConfigureDistanceActivity" android:screenOrientation="7" android:configChanges="0x00000DA0"/>
+    <activity android:name="com.midea.business.config.bindsuccess.BindDeviceSuccessRedesignActivity" android:screenOrientation="7"/>
+    <service android:name="org.eclipse.paho.android.service.MqttService"/>
+    <receiver android:name="com.midea.business.config_ui.configure.NotificationClickReceiver"/>
+    <receiver android:name="com.midea.business.configcommon.nfc.receiver.NFCBanReciver"/>
+    <receiver android:name="com.midea.business.configcommon.util.NotificationUtil$Companion$NotificationEventReceiver"/>
+    <activity android:name="com.midea.business.health.cordova.HealthMainActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.hybrid.business.h5.activity.H5PluginActivity" android:exported="false" android:process="" android:screenOrientation="7" android:configChanges="0x000004A0" android:windowSoftInputMode="0x00000012"/>
+    <activity android:theme="@7F12047C" android:name="com.midea.hybrid.business.h5.activity.TranslucentH5PluginActivity" android:configChanges="0x000004A0"/>
+    <activity android:name="com.meiju.hybrid.business.h5.old.activity.H5DeviceCardFragmentActivity" android:exported="false" android:process="" android:screenOrientation="7" android:configChanges="0x00000DA0" android:windowSoftInputMode="0x00000012"/>
+    <activity android:name="com.meiju.hybrid.business.h5.old.activity.SelectImageActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000012"/>
+    <activity android:name="com.meiju.hybrid.business.h5.old.activity.TestComposePluginActivity"/>
+    <provider android:name="com.weex.trtclive.model.impl.ServiceInitializer" android:enabled="true" android:exported="false" android:authorities="com.midea.ai.appliances.ServiceInitializer"/>
+    <service android:name="com.weex.trtclive.model.service.TUICallService" android:enabled="true" android:exported="false"/>
+    <activity android:name="com.midea.hybrid.impl.defaul.activity.DefaultH5Activity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:name="com.midea.hybrid.impl.defaul.activity.DefaultWeexActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:theme="@7F120288" android:name="com.aispeech.dui.DuiMainActivity" android:launchMode="2" android:configChanges="0x00000D80" android:windowSoftInputMode="0x00000012">
+      <intent-filter>
+        <action android:name="android.intent.action.sibicivoice"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="com.midea.meiju.action.category"/>
+      </intent-filter>
+    </activity>
+    <activity android:name="com.aispeech.dui.voicesetting.SettingVoiceActivity" android:screenOrientation="7"/>
+    <activity android:name="com.aispeech.dui.voicesetting.WakeupDevicesConfigActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120006" android:name="com.aispeech.dui.DDSInitProgressActivity"/>
+    <activity android:name="com.midea.business.dmqq.QQMusicAuthResultActivity" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="qqmusictvsdemo"/>
+      </intent-filter>
+    </activity>
+    <activity android:name="com.midea.business.dmqq.NewQQMusicAuthResultAcitity" android:launchMode="2" android:screenOrientation="7">
+      <intent-filter>
+        <data android:scheme="newqqmusictvsdemo"/>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:label="@7F110C7B" android:name="com.midea.business.dmqq.AuthWebActivity" android:exported="true" android:launchMode="2" android:windowSoftInputMode="0x00000020"/>
+    <activity android:theme="@7F1202F8" android:name="com.midea.service.weex.common2.qr.MulCodeScanActivity" android:screenOrientation="7"/>
+    <provider android:name="com.iceteck.silicompressorr.provider.GenericFileProvider" android:exported="false" android:authorities="com.midea.ai.appliances.iceteck.silicompressor.provider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F15000C"/>
+    </provider>
+    <provider android:name="com.midea.hybrid.api.meiju.provider.HybridApiMeiJuProvider" android:exported="false" android:authorities="com.midea.ai.appliances.hybrid.api.meiju.fileProvider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F15000C"/>
+    </provider>
+    <activity android:name="com.hybrid.api.other.module.activity.AirSelectImageActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000012"/>
+    <provider android:name="com.luck.picture.lib.PictureFileProvider" android:exported="false" android:authorities="com.midea.ai.appliances.provider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F150007"/>
+    </provider>
+    <activity android:name="com.luck.picture.lib.PictureSelectorActivity" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.luck.picture.lib.PicturePreviewActivity"/>
+    <activity android:name="com.luck.picture.lib.PictureVideoPlayActivity" android:screenOrientation="-1" android:configChanges="0x00000DB0"/>
+    <activity android:name="com.luck.picture.lib.PictureExternalPreviewActivity"/>
+    <activity android:name="com.yalantis.ucrop.UCropActivity"/>
+    <activity android:name="com.yalantis.ucrop.PictureMultiCuttingActivity"/>
+    <activity android:name="com.luck.picture.lib.PicturePlayAudioActivity"/>
+    <activity android:label="@7F1101C1" android:name="com.luck.picture.lib.simplecropviewsample.ChoosePictureActivity" android:configChanges="0x00000480"/>
+    <activity android:name="com.midea.picture.lib.activity.ImagePreviewDelActivity" android:launchMode="2" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:name="com.midea.picture.lib.activity.ImagePreviewShowActivity" android:launchMode="2" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:theme="@7F120198" android:name="com.luck.picture.lib.PickerSelectorActivity"/>
+    <activity android:name="com.qihoo.camera.QihooCameraMainLandscapeActivity" android:exported="false" android:screenOrientation="8"/>
+    <activity android:name="com.videogo.main.EzvizWebViewActivity" android:screenOrientation="7" android:configChanges="0x000000A0"/>
+    <activity android:name="com.videogo.ui.cameralist.EZCameraListActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F1201A7" android:name="com.videogo.ui.realplay.EZRealPlayActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:name="com.videogo.ui.message.EZMessageImageActivity2" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.ui.common.CollectDeviceInfoActivity" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.ui.message.EZMessageActivity2" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.ui.remoteplayback.EZRemotePlayBackActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:name="com.videogo.devicemgt.EZDeviceSettingActivity" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.devicemgt.ModifyDeviceNameActivity" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.scan.main.CaptureActivity" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.ui.devicelist.SeriesNumSearchActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000010"/>
+    <activity android:name="com.videogo.ui.devicelist.AutoWifiNetConfigActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000010"/>
+    <activity android:name="com.videogo.ui.devicelist.AutoWifiConnectingActivity" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.ui.devicelist.AutoWifiPrepareStepOneActivity" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.ui.devicelist.AutoWifiResetActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F1201A7" android:name="com.videogo.remoteplayback.list.EZPlayBackListActivity" android:screenOrientation="5" android:configChanges="0x000004A0"/>
+    <activity android:name="com.videogo.remoteplayback.list.PlayBackListActivity" android:screenOrientation="5" android:configChanges="0x000004A0"/>
+    <activity android:name="com.videogo.ui.add.AddDeviceToAccountActivity" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.devicemgt.EzSDCardSettingActivity" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.ui.devicelist.ConfigWifiExecutingActivity" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.ui.devicelist.ManualChooseConfigWifiWayActivity" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.ui.devicelist.ManualConnectDeviceHotspotActivity" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.ui.devicelist.ManualInputDeviceHotspotInfoActivity" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.devicemgt.EZUpgradeDeviceActivity" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.YSRegisterActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.ui.common.SDCardFormatActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:theme="@7F12016C" android:name="com.videogo.YSBindCameraActivity" android:exported="false"/>
+    <activity android:name="com.videogo.devicemgt.EZDeviceInfoActivity" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.devicemgt.ModifyDeviceRoomActivity" android:screenOrientation="7"/>
+    <activity android:name="com.videogo.ShowErrorActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.b2b.activity.AddGatewayHintActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.b2b.activity.AddGatewayInfoActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.b2b.activity.ConfigureGatewayActivity" android:launchMode="1" android:screenOrientation="7" android:configChanges="0x000004A0" android:windowSoftInputMode="0x00000010"/>
+    <activity android:name="com.midea.business.b2b.activity.CheckSecondGwApActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:name="com.midea.business.b2b.activity.SecondGwSelectConnectTypeActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:name="com.midea.business.b2b.activity.SeondGwInputRouterPswActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:name="com.midea.business.b2b.activity.GatewayBindFailedActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.b2b.activity.GateWaySetWifiEntranceActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.b2b.activity.GatewaySetWiFiGuideActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.b2b.activity.GatewaySetWiFiPwdActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.b2b.activity.EZAlarmPhotoListActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.b2b.activity.B2bDataSyncWarningActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.b2b.activity.B2bDataSyncActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.b2b.activity.B2bDataSyncFailedActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.b2b.activity.B2bDataSyncSuccessActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.b2b.activity.B2bDataSyncGatewayListActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.b2b.activity.B2bDataSyncGatewayListOtaActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.b2b.helper.EngineeringModeActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.b2b.helper.EngineeringModeConfigActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.b2b.activity.B2bSettingWlanActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.b2b.activity.CustomServiceSelectDeviceActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.b2b.activity.QrActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.b2b.ota.OTAActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.b2b.ota.OTACanUpgradeActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.b2b.ota.OtaFailedActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.b2b.ota.OtaSuccessActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.nfc.activity.NfcFun1BindDevListActivity"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.nfc.activity.NfcBindDevListActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.nfc.activity.NfcDetailMasterActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.nfc.activity.NfcNameModifyActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000004"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.nfc.activity.NfcNewTagActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.nfc.activity.NfcNewTagBindActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.nfc.activity.NewNfcBindDevListActivity" android:screenOrientation="7">
+      <intent-filter>
+        <action android:name="com.midea.meiju.action.nfcBindSmartDevicePage"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="com.midea.meiju.action.category"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F120015" android:name="com.midea.business.nfc.activity.NfcAllDevListActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.nfc.activity.NfcLinkedListActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.nfc.activity.NfcFun1DevListActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.nfc.activity.NfcBoundThingListActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120015" android:name="com.midea.business.nfc.activity.NfcBindThingActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <receiver android:name="com.midea.business.nfc.receiver.NfcReceiver"/>
+    <receiver android:name="com.midea.hybrid.support.api.base.bridge.implreal.BridgeBaseSysImplReal$NotificationEventReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="local_broadcast_notification"/>
+      </intent-filter>
+    </receiver>
+    <activity android:theme="@7F120494" android:name="com.midea.service.video.activity.LandscapeVideoActivity" android:screenOrientation="0" android:configChanges="0x000004A0"/>
+    <activity android:theme="@7F120494" android:name="com.midea.service.video.activity.FullScreenVideoActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:name="com.midea.business.home.ui.compositecard.CompositeCardNameSetActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000024"/>
+    <activity android:name="com.midea.business.home.ui.familymanagement.AddRoomActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.familymanagement.PickRoomIconActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.devicemanagement.activity.DeviceLightHideActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.devicemanagement.activity.DeviceNetManagerActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.compositecard.CompositeSelectGroupImageActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.compositecard.CompositeCustomGroupActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000024"/>
+    <activity android:name="com.midea.business.home.ui.compositecard.CompositeAddDeviceActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.compositecard.CompositeDeviceManagerActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.familtList.FamilyListActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.floormanagement.FloorManagementActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.floormanagement.FloorManualRoomActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.floormanagement.FloorInfoActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.floormanagement.FloorSelectRoomOpenActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.floormanagement.FloorSelectRoomActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.floormanagement.FloorRoomAndDeviceActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.floormanagement.SelectFloorActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.familymanagement.RoomAndDeviceV2Activity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.familymanagement.FamilyMemberListActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.devMaster.HomeDevMasterActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.home.ui.modify.ModifyDevNameActivity" android:exported="false" android:screenOrientation="7" android:windowSoftInputMode="0x00000024"/>
+    <activity android:name="com.midea.business.home.ui.familtList.ShareFamilyActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.familtList.FamilyInviteActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.scene.SceneManageActivity" android:exported="false" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.familymanagement.FamilyDetailActivityV2" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.familymanagement.FamilyNameEditV2Activity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.familymanagement.AddNewRoomActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.familymanagement.RoomSettingActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.familymanagement.theme.HomeThemeSettingActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.familymanagement.location.HomeLocationSettingActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000030"/>
+    <activity android:name="com.midea.business.home.ui.familymanagement.record.FamilyRecordActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.devicemanagement.activity.DeviceTransferActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000004"/>
+    <activity android:name="com.midea.business.home.ui.devicemanagement.activity.DeviceDetailActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000032"/>
+    <activity android:name="com.midea.business.home.ui.devicemanagement.activity.RevisionDetailActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.home.ui.devicemanagement.activity.AddOtherDeviceActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000020"/>
+    <activity android:name="com.midea.business.home.ui.devicemanagement.activity.FamilyPickActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.devicemanagement.activity.DeviceDetailLocalActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.devicemanagement.activity.SelectRoomActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.familymanagement.DeviceVisibilitySettingActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.house.ui.air.detail.RoomAirDetailActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.familymanagement.FamilyTransferActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.compositecard.GroupManagementActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.compositecard.CompositeCardDetailActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.room.RoomSceneSortActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.room.DeviceListWeexActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.home.ui.camera.MultiCameraViewActivity" android:screenOrientation="0"/>
+    <activity android:name="com.midea.business.home.search.ui.SearchDeviceActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000032"/>
+    <activity android:theme="@android:01030010" android:name="com.midea.ai.appliances.wxapi.WXEntryActivity" android:exported="true" android:launchMode="2" android:configChanges="0x000004A0"/>
+    <activity-alias android:name="com.midea.ai.appliances.wxapi.WXEntryActivity" android:exported="true" android:targetActivity="com.midea.ai.appliances.wxapi.WXEntryActivity"/>
+    <activity android:theme="@android:01030010" android:name="com.midea.ai.appliances.wxapi.WXPayEntryActivity" android:exported="true" android:configChanges="0x000004A0"/>
+    <provider android:name="com.midea.service.umeng.MJShareFileProvider" android:exported="false" android:authorities="com.midea.ai.appliances.share.provider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F150011"/>
+    </provider>
+    <service android:name="com.inuker.bluetooth.library.BluetoothService"/>
+    <activity android:theme="@7F12017A" android:name="com.midea.business.login.ui.LoginActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000004"/>
+    <activity android:theme="@7F12017A" android:name="com.midea.business.login.ui.RegisterNextActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000004"/>
+    <activity android:theme="@7F12017A" android:name="com.midea.business.login.ui.RegisterSetpwdActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000004"/>
+    <activity android:theme="@7F12017A" android:name="com.midea.business.login.ui.RegisterForgetActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F12017A" android:name="com.midea.business.login.ui.ResetPwdActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:theme="@7F12017A" android:name="com.midea.business.login.ui.ResetBindMobileActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F12017A" android:name="com.midea.business.login.ui.MobileVerifyActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:theme="@7F12017A" android:name="com.midea.business.login.ui.MobileVerifyBindActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:theme="@7F12017A" android:name="com.midea.business.login.ui.MobileInputActivity" android:screenOrientation="7" android:windowSoftInputMode="0x00000004"/>
+    <activity android:name="com.midea.meiju.messagecenter.ui.MessageCenterServiceActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.messagecenter.ui.MessageCenterEventActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.messagecenter.ui.MessageCenterSystemActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.messagecenter.detail.DeviceFaultDetail" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.messagecenter.ui.MessageCenterSceneActivity" android:launchMode="1" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.messagecenter.detail.MessageDetail" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.messagecenter.detail.DefaultMessageDetailActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.messagecenter.detail.DeviceMessageDetail" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.messagecenter.settings.ui.MessageSettingsActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.messagecenter.settings.ui.DeviceNotificationActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.messagecenter.settings.ui.PushMsgSettingsActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.messagecenter.settings.ui.DeviceMsgSettingActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.messagecenter.ui.MessageCenterActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.messagecenter.ui.MessageDeviceActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.messagecenter.ui.MessageSceneNotificationActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.meiju.messagecenter.detail.DeviceMessageMultiBtnDetail" android:screenOrientation="7"/>
+    <activity android:theme="@7F120008" android:name="com.midea.business.ad.ui.StartupAdActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.irkukong.ShortCutLaunchActivity" android:exported="true"/>
+    <activity android:name="com.midea.business.kugou_login.ui.activity.KugouAuthorizLoginActivity" android:exported="true" android:screenOrientation="7">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="mideanbhkgmusic" android:host="midea"/>
+      </intent-filter>
+    </activity>
+    <activity android:name="com.midea.business.kugou_login.ui.activity.KugouAuthorizSuccessLoginActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.kugou_login.ui.activity.KugouAuthorizLoginUnbindActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.kugou_login.ui.activity.KugouSelectAccountActivity" android:screenOrientation="7"/>
+    <receiver android:label="设备小组件" android:name="com.midea.business.appwidget.DeviceWidget" android:exported="false">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+        <action android:name="android.appwidget.action.APPWIDGET_ENABLED"/>
+        <action android:name="android.appwidget.action.APPWIDGET_DISABLED"/>
+        <action android:name="android.appwidget.action.APPWIDGET_DELETED"/>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@7F150000"/>
+    </receiver>
+    <receiver android:label="场景小组件" android:name="com.midea.business.appwidget.SceneWidget" android:exported="false">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+        <action android:name="android.appwidget.action.APPWIDGET_ENABLED"/>
+        <action android:name="android.appwidget.action.APPWIDGET_DISABLED"/>
+        <action android:name="android.appwidget.action.APPWIDGET_DELETED"/>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@7F150001"/>
+    </receiver>
+    <activity android:name="com.midea.business.appwidget.ui.CreateDeviceWidgetActivity" android:launchMode="2" android:screenOrientation="7" android:configChanges="0x00000D80"/>
+    <activity android:name="com.midea.business.appwidget.guide.AppWidgetGuideActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.appwidget.ui.AddWidgetGuideActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.business.appwidget.ui.CreateSceneWidgetActivity" android:launchMode="2" android:screenOrientation="7" android:configChanges="0x00000D80"/>
+    <activity android:name="com.midea.iot_common.qr.CommonScanActivity" android:screenOrientation="7"/>
+    <service android:name="com.midea.ai.core.service.AgentService" android:exported="false" android:stopWithTask="false"/>
+    <provider android:name="androidx.startup.InitializationProvider" android:exported="false" android:authorities="com.midea.ai.appliances.androidx-startup">
+      <meta-data android:name="com.zackratos.ultimatebarx.ultimatebarx.UltimateBarXInitializer" android:value="androidx.startup"/>
+    </provider>
+    <activity android:label="@7F110A6F" android:name="com.midea.service.unionpay.JARActivity"/>
+    <activity android:label="@7F1101C1" android:name="com.unionpay.uppay.PayActivity" android:excludeFromRecents="true" android:screenOrientation="7" android:configChanges="0x000000A0" android:windowSoftInputMode="0x00000010"/>
+    <activity android:name="com.unionpay.UPPayWapActivity" android:screenOrientation="7" android:configChanges="0x400000A0" android:windowSoftInputMode="0x00000010"/>
+    <uses-library android:name="org.simalliance.openmobileapi" android:required="false"/>
+    <activity android:theme="@android:0103000F" android:name="com.tencent.rtmp.video.TXScreenCapture$TXScreenCaptureAssistantActivity"/>
+    <meta-data android:name="com.alibaba.app.appkey" android:value="24752834"/>
+    <meta-data android:name="com.alibaba.app.appsecret" android:value="4671855f494d1595bec2dedf309ec36a"/>
+    <meta-data android:name="com.huawei.hms.client.appid" android:value="appid=10178271"/>
+    <meta-data android:name="com.vivo.push.api_key" android:value="d5fe01ff117169c5c905125de7fcaddd"/>
+    <meta-data android:name="com.vivo.push.app_id" android:value="100241355"/>
+    <meta-data android:name="com.hihonor.push.app_id" android:value="104415474"/>
+    <receiver android:name="com.midea.push.AliPushReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="com.alibaba.push2.action.NOTIFICATION_OPENED"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="com.alibaba.push2.action.NOTIFICATION_REMOVED"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="com.alibaba.sdk.android.push.RECEIVE"/>
+      </intent-filter>
+    </receiver>
+    <service android:name="com.midea.push.SSEMessageIntentService" android:exported="false"/>
+    <activity android:theme="@7F1201A9" android:name="com.midea.push.AliPushPopActivity" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="agoo" android:host="com.midea.ai.appliances" android:path="/thirdpush"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1201A9" android:name="com.midea.push.JPushPopActivity" android:exported="true" android:launchMode="2">
+      <intent-filter>
+        <action android:name="cn.jiguang.myaction"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <receiver android:name="com.midea.push.JPushReceiver" android:enabled="true" android:exported="false">
+      <intent-filter>
+        <action android:name="cn.jpush.android.intent.RECEIVER_MESSAGE"/>
+        <category android:name="com.midea.ai.appliances"/>
+      </intent-filter>
+    </receiver>
+    <meta-data android:name="JPUSH_APPKEY" android:value="d427d291fbd08f20ae0e09b9"/>
+    <meta-data android:name="JPUSH_CHANNEL" android:value="developer-default"/>
+    <service android:name="com.midea.push.JPushCommonService" android:enabled="true" android:exported="false" android:process=":pushcore">
+      <intent-filter>
+        <action android:name="cn.jiguang.user.service.action"/>
+      </intent-filter>
+    </service>
+    <meta-data android:name="OPPO_APPKEY" android:value="OP-5ak7Q0CJfzOCckgKs0o0808kS"/>
+    <meta-data android:name="OPPO_APPID" android:value="OP-2028510"/>
+    <meta-data android:name="OPPO_APPSECRET" android:value="OP-A7f0B441baDDD0576d34fd5901B54896"/>
+    <meta-data android:name="XIAOMI_APPID" android:value="MI-2882303761517337555"/>
+    <meta-data android:name="XIAOMI_APPKEY" android:value="MI-5701733757555"/>
+    <meta-data android:name="MEIZU_APPID" android:value="MZ-152141"/>
+    <meta-data android:name="MEIZU_APPKEY" android:value="MZ-361257fe3baa4064ac405d36c636e1ae"/>
+    <service android:name="com.baidu.location.f" android:enabled="true" android:process=":remote"/>
+    <service android:name="com.midea.meiju.app.upgrade.AppUpgradeTaskService"/>
+    <provider android:name="com.midea.iot.app.upgrade.AppUpgradeFileProvider" android:exported="false" android:authorities="com.midea.ai.appliances.upgrade.provider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F150019"/>
+    </provider>
+    <provider android:name="com.ximalaya.ting.httpclient.internal.Provider" android:exported="false" android:authorities="com.sdk.orion.orion.com.ximalaya.ting.httpclient"/>
+    <service android:name="com.ximalaya.ting.android.xmlogmanager.uploadlog.UploadService" android:permission="android.permission.BIND_JOB_SERVICE"/>
+    <meta-data android:name="com.huawei.hms.client.service.name:ads-identifier" android:value="ads-identifier:3.4.39.302"/>
+    <activity android:theme="@7F12001A" android:name="com.midea.air.yb100.Yb100VideoActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:name="com.midea.air.yb100.MonitorSettingActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.air.yb100.face.PersonInfoActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.air.yb100.face.PersonAddActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.air.yb100.face.EditNameActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.air.yb100.face.group.Yb100PersonListActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.air.yb100.face.FaceSettingActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.air.yb100.face.CameraActivity" android:screenOrientation="7"/>
+    <activity android:theme="@android:0103012D" android:name="com.midea.air.yb100.VideoFullScreenActivity" android:screenOrientation="0"/>
+    <activity android:theme="@7F120286" android:name="com.midea.air.yb100.VideoViewActivity" android:screenOrientation="0"/>
+    <activity android:name="com.midea.air.yb100.LoginDeviceActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F120286" android:name="com.midea.air.colmo.ColmoVideoActivity" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:name="com.midea.air.colmo.MonitorSettingActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.air.colmo.face.PersonInfoActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.air.colmo.face.PersonInfoNewActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.air.colmo.face.PersonInfoSetActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.air.colmo.face.PersonInterestSettingActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.air.colmo.face.PersonAddActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.air.colmo.face.EditNameActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.air.colmo.face.group.ColmoPersonListActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.air.colmo.face.FaceSettingActivity" android:screenOrientation="7"/>
+    <activity android:name="com.midea.air.colmo.face.CameraActivity" android:screenOrientation="7"/>
+    <activity android:theme="@android:0103012D" android:name="com.midea.air.colmo.VideoFullScreenActivity" android:screenOrientation="0"/>
+    <activity android:theme="@7F120286" android:name="com.midea.air.colmo.VideoViewActivity" android:screenOrientation="0"/>
+    <activity android:name="com.midea.air.colmo.LoginDeviceActivity" android:screenOrientation="7"/>
+    <service android:name="com.qihoo.pushsdk.cx.PushService" android:exported="false" android:process=":PushClient"/>
+    <service android:name="com.qihoo.pushsdk.cx.PushService$InnerService" android:exported="false" android:process=":PushClient"/>
+    <service android:name="com.qihoo.pushsdk.cx.PushLocalService"/>
+    <receiver android:name="com.qihoo.pushsdk.cx.PushLocalReciver" android:exported="false"/>
+    <receiver android:name="com.qihoo.pushsdk.cx.PushRemoteReciver" android:exported="false" android:process=":PushClient"/>
+    <activity android:theme="@7F12001F" android:name="com.lewei.leweisdk.ui.LWWelcomeActivity" android:screenOrientation="7" android:configChanges="0x00000480"/>
+    <activity android:theme="@7F12001F" android:name="com.lewei.leweisdk.ui.LWMainActivity" android:screenOrientation="7" android:configChanges="0x00000480"/>
+    <activity android:theme="@7F12001F" android:name="com.lewei.leweisdk.ui.LWPlayActivity" android:screenOrientation="7" android:configChanges="0x00000480"/>
+    <activity android:theme="@7F12001F" android:name="com.lewei.leweisdk.ui.LWNavigationActivity" android:screenOrientation="7" android:configChanges="0x00000480"/>
+    <activity android:name="com.yq.webrtc.floatUtils.FloatActivity" android:launchMode="2" android:screenOrientation="7"/>
+    <activity android:name="com.solex.endo.midea.ui.activity.EndoConnectErrorActivity"/>
+    <activity android:name="com.solex.endo.midea.ui.activity.EndoQuestionAnswerActivity"/>
+    <activity android:name="com.solex.endo.midea.ui.activity.EndoQuestionsActivity"/>
+    <activity android:name="com.solex.endo.midea.ui.activity.EndoMoreActivity"/>
+    <activity android:name="com.solex.endo.midea.ui.activity.EndoAlbumActivity"/>
+    <activity android:name="com.solex.endo.midea.ui.activity.EndoScopeActivity" android:launchMode="2"/>
+    <activity android:name="com.solex.endo.midea.ui.activity.EndoScopeUdpActivity" android:launchMode="2"/>
+    <activity android:name="com.solex.endo.midea.ui.activity.EndoNoteActivity"/>
+    <activity android:name="com.solex.endo.midea.ui.activity.EndoWifiNoteActivity"/>
+    <activity android:name="com.solex.endo.midea.ui.activity.EndoHistoryActivity"/>
+    <activity android:name="com.solex.endo.midea.ui.activity.EndoVideoActivity"/>
+    <activity android:name="com.solex.endo.midea.ui.activity.DevActivity" android:launchMode="2"/>
+    <activity android:name="com.solex.endo.midea.ui.activity.ConnectedActivity" android:launchMode="2"/>
+    <activity android:name="com.solex.endo.midea.ui.activity.EndoBatteryActivity" android:launchMode="2"/>
+    <service android:name="com.solex.endo.midea.ui.service.EndoSocketService"/>
+    <meta-data android:name="com.midea.base.image.GlideModelConfig" android:value="GlideModule"/>
+    <provider android:name="com.tencent.rmonitor.launch.AppLaunchMonitorInstaller" android:exported="false" android:authorities="com.midea.ai.appliances.rmonitor-installer"/>
+    <service android:name="com.tencent.tinker.lib.service.TinkerPatchForeService" android:enabled="true" android:exported="false" android:process=":patch"/>
+    <service android:name="com.tencent.tinker.lib.service.TinkerPatchService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false" android:process=":patch"/>
+    <service android:name="com.tencent.tinker.lib.service.TinkerPatchService$InnerService" android:exported="false" android:process=":patch"/>
+    <service android:name="com.tencent.tinker.lib.service.DefaultTinkerResultService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
+    <uses-library android:name="androidx.window.extensions" android:required="false"/>
+    <uses-library android:name="androidx.window.sidecar" android:required="false"/>
+    <activity android:name="com.tencent.tauth.AuthActivity" android:launchMode="2" android:noHistory="true">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="tencent1103575946"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@android:01030010" android:name="com.tencent.connect.common.AssistActivity" android:screenOrientation="3" android:configChanges="0x000004A0"/>
+    <service android:name="com.midea.push.channel.SSEChannelService" android:exported="false" android:process=":sse"/>
+    <service android:name="com.volcengine.onekit.component.ComponentDiscoveryService" android:exported="false">
+      <meta-data android:name="com.bytedance.applog.onekit.AnalyticsComponentRegistrar" android:value="com.volcengine.onekit.component.ComponentRegistrar"/>
+      <meta-data android:name="com.bytedance.applog.onekit.DeviceComponentRegistrar" android:value="com.volcengine.onekit.component.ComponentRegistrar"/>
+    </service>
+    <activity android:name="com.bytedance.applog.migrate.MigrateDetectorActivity"/>
+    <receiver android:name="com.bytedance.applog.collector.Collector" android:enabled="true" android:exported="false"/>
+    <activity android:name="com.midea.ai.plguinsdk.ka.MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.ka.videoplay"/>
+      </intent-filter>
+    </activity>
+    <service android:name="com.qualcomm.gaiaotau.services.OtauBleService" android:exported="false"/>
+    <service android:name="com.beken.BekenBluetoothLeService" android:enabled="true"/>
+    <provider android:name="com.liulishuo.okdownload.OkDownloadProvider" android:exported="false" android:authorities="com.midea.ai.appliances.com.liulishuo.okdownload"/>
+    <activity android:theme="@7F120005" android:name="com.blankj.utilcode.util.UtilsTransActivity4MainProcess" android:exported="false" android:configChanges="0x000004A0" android:windowSoftInputMode="0x00000003"/>
+    <activity android:theme="@7F120005" android:name="com.blankj.utilcode.util.UtilsTransActivity" android:exported="false" android:multiprocess="true" android:configChanges="0x000004A0" android:windowSoftInputMode="0x00000003"/>
+    <service android:name="com.blankj.utilcode.util.MessengerUtils$ServerService" android:exported="false">
+      <intent-filter>
+        <action android:name="com.midea.ai.appliances.messenger"/>
+      </intent-filter>
+    </service>
+    <activity android:theme="@android:01030010" android:name="com.previewlibrary.GPreviewActivity" android:screenOrientation="7"/>
+    <activity android:name="com.tencent.ai.tvs.core.account.QQLoginActivity"/>
+    <provider android:name="qrom.component.wup.runInfo.QRomWupProvider" android:exported="false" android:authorities="com.midea.ai.appliances.wup.QRomProvider"/>
+    <activity android:theme="@7F120335" android:name="androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity" android:exported="true">
+      <intent-filter android:priority="-100">
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F120335" android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity" android:exported="true">
+      <intent-filter android:priority="-100">
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F120334" android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyFloatingActivity" android:exported="true">
+      <intent-filter android:priority="-100">
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <service android:name="androidx.room.MultiInstanceInvalidationService" android:exported="false" android:directBootAware="true"/>
+    <service android:name="com.tencent.matrix.resource.CanaryWorkerService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false" android:process=":res_can_worker"/>
+    <service android:name="com.tencent.matrix.resource.CanaryResultService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
+    <service android:name="com.tencent.matrix.backtrace.WarmUpService" android:enabled="true" android:exported="false" android:process=":backtrace__"/>
+    <meta-data android:name="com.bumptech.glide.integration.okhttp3.OkHttpGlideModule" android:value="GlideModule"/>
+    <activity android:theme="@7F12001A" android:name="com.tencent.tmf.scan.api.QrCodeActivity"/>
+    <activity android:theme="@7F1204CB" android:name="com.tencent.scanlib.activity.SelectImageActivity" android:launchMode="2" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <activity android:theme="@7F1204CB" android:name="com.tencent.scanlib.activity.QBarCodeScanActivity" android:launchMode="2" android:screenOrientation="7" android:configChanges="0x000004A0"/>
+    <service android:name="com.alibaba.sdk.android.push.channel.KeepChannelService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false" android:process="@7F1101A8"/>
+    <activity android:theme="@7F120175" android:name="cn.jpush.android.ui.PopWinActivity" android:exported="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <action android:name="cn.jpush.android.ui.PopWinActivity"/>
+        <category android:name="com.midea.ai.appliances"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@android:01030006" android:name="cn.jpush.android.ui.PushActivity" android:exported="false" android:configChanges="0x000000A0">
+      <intent-filter>
+        <action android:name="cn.jpush.android.ui.PushActivity"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="com.midea.ai.appliances"/>
+      </intent-filter>
+    </activity>
+    <service android:name="cn.jpush.android.service.PushService" android:enabled="true" android:exported="false" android:process=":pushcore">
+      <intent-filter>
+        <action android:name="cn.jpush.android.intent.REGISTER"/>
+        <action android:name="cn.jpush.android.intent.REPORT"/>
+        <action android:name="cn.jpush.android.intent.PushService"/>
+        <action android:name="cn.jpush.android.intent.PUSH_TIME"/>
+      </intent-filter>
+    </service>
+    <receiver android:name="cn.jpush.android.service.PushReceiver" android:enabled="true" android:exported="false">
+      <intent-filter android:priority="1000">
+        <action android:name="cn.jpush.android.intent.NOTIFICATION_RECEIVED_PROXY"/>
+        <category android:name="com.midea.ai.appliances"/>
+      </intent-filter>
+    </receiver>
+    <receiver android:name="cn.jpush.android.service.AlarmReceiver" android:exported="false"/>
+    <receiver android:name="cn.jpush.android.service.SchedulerReceiver" android:exported="false"/>
+    <provider android:name="cn.jpush.android.service.DataProvider" android:exported="false" android:process=":pushcore" android:authorities="com.midea.ai.appliances.DataProvider"/>
+    <activity android:theme="@7F120176" android:name="cn.jpush.android.service.JNotifyActivity" android:exported="true" android:taskAffinity="">
+      <intent-filter>
+        <action android:name="cn.jpush.android.intent.JNotifyActivity"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="com.midea.ai.appliances"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F120176" android:name="cn.android.service.JTransitActivity" android:exported="true" android:taskAffinity="">
+      <intent-filter>
+        <action android:name="cn.android.service.JTransitActivity"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="com.midea.ai.appliances"/>
+      </intent-filter>
+    </activity>
+    <receiver android:name="cn.jpush.android.asus.AsusPushMessageReceiver" android:exported="false"/>
+    <provider android:name="cn.jpush.android.service.InitProvider" android:readPermission="com.midea.ai.appliances.permission.JPUSH_MESSAGE" android:writePermission="com.midea.ai.appliances.permission.JPUSH_MESSAGE" android:exported="false" android:authorities="com.midea.ai.appliances.jiguang.InitProvider"/>
+    <meta-data android:name="JPUSH_MD5" android:value="1:614:6489c475:305:r"/>
+    <service android:name="cn.jpush.android.service.PluginHuaweiPlatformsService" android:exported="false">
+      <intent-filter>
+        <action android:name="com.huawei.push.action.MESSAGING_EVENT"/>
+      </intent-filter>
+    </service>
+    <meta-data android:name="push_kit_auto_init_enabled" android:value="false"/>
+    <receiver android:name="cn.jpush.android.service.PluginXiaomiPlatformsReceiver" android:exported="true">
+      <intent-filter>
+        <action android:name="com.xiaomi.mipush.RECEIVE_MESSAGE"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="com.xiaomi.mipush.MESSAGE_ARRIVED"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="com.xiaomi.mipush.ERROR"/>
+      </intent-filter>
+    </receiver>
+    <service android:name="com.heytap.msp.push.service.CompatibleDataMessageCallbackService" android:permission="com.coloros.mcs.permission.SEND_MCS_MESSAGE" android:exported="true">
+      <intent-filter>
+        <action android:name="com.coloros.mcs.action.RECEIVE_MCS_MESSAGE"/>
+      </intent-filter>
+    </service>
+    <service android:name="com.heytap.msp.push.service.DataMessageCallbackService" android:permission="com.heytap.mcs.permission.SEND_PUSH_MESSAGE" android:exported="true">
+      <intent-filter>
+        <action android:name="com.heytap.mcs.action.RECEIVE_MCS_MESSAGE"/>
+        <action android:name="com.heytap.msp.push.RECEIVE_MCS_MESSAGE"/>
+      </intent-filter>
+    </service>
+    <service android:name="cn.jpush.android.service.PluginOppoPushService" android:permission="com.coloros.mcs.permission.SEND_MCS_MESSAGE" android:exported="true">
+      <intent-filter>
+        <action android:name="com.coloros.mcs.action.RECEIVE_MCS_MESSAGE"/>
+      </intent-filter>
+    </service>
+    <service android:name="cn.jpush.android.service.OPCallkitPushMessageService" android:exported="true">
+      <intent-filter>
+        <action android:name="com.heytap.msp.push.action.RECEIVE_ENHANCED_DATA_MESSAGE"/>
+      </intent-filter>
+    </service>
+    <receiver android:name="cn.jpush.android.service.PluginVivoMessageReceiver" android:permission="com.midea.ai.appliances.permission.JPUSH_MESSAGE" android:exported="false">
+      <intent-filter>
+        <action android:name="com.vivo.pushclient.action.RECEIVE"/>
+      </intent-filter>
+    </receiver>
+    <receiver android:name="cn.jpush.android.service.PluginMeizuPlatformsReceiver" android:permission="com.meizu.cloud.push.permission.MESSAGE" android:exported="true">
+      <intent-filter>
+        <action android:name="com.meizu.flyme.push.intent.MESSAGE"/>
+        <action android:name="com.meizu.flyme.push.intent.REGISTER.FEEDBACK"/>
+        <action android:name="com.meizu.flyme.push.intent.UNREGISTER.FEEDBACK"/>
+        <action android:name="com.meizu.c2dm.intent.REGISTRATION"/>
+        <action android:name="com.meizu.c2dm.intent.RECEIVE"/>
+        <category android:name="com.midea.ai.appliances"/>
+      </intent-filter>
+    </receiver>
+    <service android:name="cn.jpush.android.service.JHonorService" android:exported="false">
+      <intent-filter>
+        <action android:name="com.hihonor.push.action.MESSAGING_EVENT"/>
+      </intent-filter>
+    </service>
+    <provider android:name="com.noober.background.BackgroundContentProvider" android:exported="false" android:multiprocess="true" android:authorities="com.midea.ai.appliances.backgroundLibrary"/>
+    <meta-data android:name="JCORE_VT" android:value="r5480"/>
+    <meta-data android:name="JCORE_MD5" android:value="1:548:c62b7a5f:8:r:"/>
+    <uses-library android:name="android.test.runner"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$STDStub_00"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$STDStub_01"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$STDStub_02"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$STDStub_03"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$STDStub_04"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$STDStub_05"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$STDStub_06"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$STDStub_07"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$STDStub_08"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$STDStub_09"/>
+    <activity android:theme="@android:0103000F" android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$STDStub_00_T"/>
+    <activity android:theme="@android:0103000F" android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$STDStub_01_T"/>
+    <activity android:theme="@android:0103000F" android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$STDStub_02_T"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTStub_00" android:launchMode="1"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTStub_01" android:launchMode="1"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTStub_02" android:launchMode="1"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTStub_03" android:launchMode="1"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTStub_04" android:launchMode="1"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTStub_05" android:launchMode="1"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTStub_06" android:launchMode="1"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTStub_07" android:launchMode="1"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTStub_08" android:launchMode="1"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTStub_09" android:launchMode="1"/>
+    <activity android:theme="@android:0103000F" android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTStub_00_T" android:launchMode="1"/>
+    <activity android:theme="@android:0103000F" android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTStub_01_T" android:launchMode="1"/>
+    <activity android:theme="@android:0103000F" android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTStub_02_T" android:launchMode="1"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTKStub_00" android:launchMode="2"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTKStub_01" android:launchMode="2"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTKStub_02" android:launchMode="2"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTKStub_03" android:launchMode="2"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTKStub_04" android:launchMode="2"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTKStub_05" android:launchMode="2"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTKStub_06" android:launchMode="2"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTKStub_07" android:launchMode="2"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTKStub_08" android:launchMode="2"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTKStub_09" android:launchMode="2"/>
+    <activity android:theme="@android:0103000F" android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTKStub_00_T" android:launchMode="2"/>
+    <activity android:theme="@android:0103000F" android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTKStub_01_T" android:launchMode="2"/>
+    <activity android:theme="@android:0103000F" android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTKStub_02_T" android:launchMode="2"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SIStub_00" android:launchMode="3"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SIStub_01" android:launchMode="3"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SIStub_02" android:launchMode="3"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SIStub_03" android:launchMode="3"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SIStub_04" android:launchMode="3"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SIStub_05" android:launchMode="3"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SIStub_06" android:launchMode="3"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SIStub_07" android:launchMode="3"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SIStub_08" android:launchMode="3"/>
+    <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SIStub_09" android:launchMode="3"/>
+    <activity android:theme="@android:0103000F" android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SIStub_00_T" android:launchMode="3"/>
+    <activity android:theme="@android:0103000F" android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SIStub_01_T" android:launchMode="3"/>
+    <activity android:theme="@android:0103000F" android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SIStub_02_T" android:launchMode="3"/>
+    <meta-data android:name="tinker_version" android:value="1.9.14.17"/>
+    <service android:name="com.alibaba.android.bindingx.plugin.weex.WXBindingXModuleService" android:exported="false">
+      <intent-filter>
+        <action android:name="bindingx"/>
+        <action android:name="binding"/>
+        <action android:name="expressionBinding"/>
+      </intent-filter>
+    </service>
+    <activity android:name="com.tencent.qcloud.tuicore.component.activities.SelectionActivity" android:screenOrientation="7"/>
+    <activity android:theme="@7F12012B" android:name="com.tencent.qcloud.tuicore.util.PermissionRequester$PermissionActivity" android:multiprocess="true" android:launchMode="2" android:configChanges="0x000004A0" android:windowSoftInputMode="0x00000003"/>
+    <provider android:name="com.tencent.qcloud.tuicore.ServiceInitializer" android:enabled="true" android:exported="false" android:authorities="com.midea.ai.appliances.TUICore.Init"/>
+    <service android:name="org.android.agoo.accs.AgooService" android:exported="false" android:process="@7F1101A9">
+      <intent-filter>
+        <action android:name="com.taobao.accs.intent.action.RECEIVE"/>
+      </intent-filter>
+    </service>
+    <service android:name="com.aliyun.ams.emas.push.AgooInnerService" android:exported="false" android:process="@7F1101A9">
+      <intent-filter>
+        <action android:name="org.agoo.android.intent.action.RECEIVE"/>
+      </intent-filter>
+    </service>
+    <service android:name="com.aliyun.ams.emas.push.MsgService" android:exported="false" android:process="@7F1101A9">
+      <intent-filter>
+        <action android:name="com.alibaba.sdk.android.push.NOTIFY_ACTION"/>
+      </intent-filter>
+    </service>
+    <activity android:theme="@android:01030010" android:name="com.aliyun.ams.emas.push.NotificationActivity" android:exported="false" android:process="@7F1101A9" android:launchMode="3" android:noHistory="true">
+      <intent-filter>
+        <action android:name="com.alibaba.sdk.android.push.NOTIFY_ACTION"/>
+      </intent-filter>
+    </activity>
+    <meta-data android:name="MIPUSH_SDK_ONE_PUSH" android:value="true"/>
+    <meta-data android:name="MIPUSH_SDK_VERSION_CODE" android:value="70092"/>
+    <meta-data android:name="MIPUSH_SDK_VERSION_NAME" android:value="7_9_2-C"/>
+    <service android:name="com.xiaomi.push.service.XMPushService" android:enabled="true" android:process=":pushservice"/>
+    <service android:name="com.xiaomi.push.service.XMJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:enabled="true" android:exported="false" android:process=":pushservice"/>
+    <service android:name="com.xiaomi.mipush.sdk.PushMessageHandler" android:permission="com.xiaomi.xmsf.permission.MIPUSH_RECEIVE" android:enabled="true" android:exported="true"/>
+    <service android:name="com.xiaomi.mipush.sdk.MessageHandleService" android:enabled="true"/>
+    <service android:name="com.xiaomi.push.service.UploadLogSDKService" android:permission="miui.permission.USE_INTERNAL_GENERAL_API" android:exported="true" android:process=":uploadLogProcess">
+      <intent-filter>
+        <action android:name="com.xiaomi.push.UPLOAD_LOG_SDK_SERVICE"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </service>
+    <provider android:name="com.xiaomi.push.service.logupload.LogUploadFileProvider" android:exported="false" android:authorities="com.midea.ai.appliances.push.fileprovider" android:grantUriPermissions="true"/>
+    <receiver android:name="com.xiaomi.push.service.receivers.PingReceiver" android:exported="false" android:process=":pushservice">
+      <intent-filter>
+        <action android:name="com.xiaomi.push.PING_TIMER"/>
+      </intent-filter>
+    </receiver>
+    <activity android:theme="@android:01030010" android:name="com.xiaomi.mipush.sdk.NotificationClickedActivity" android:permission="com.xiaomi.xmsf.permission.MIPUSH_RECEIVE" android:enabled="true" android:exported="true" android:excludeFromRecents="true" android:launchMode="3">
+      <meta-data android:name="supportStyle" android:value="scene|voip"/>
+    </activity>
+    <meta-data android:name="sdkVersion" android:value="3906"/>
+    <meta-data android:name="supportCallkitDataBind" android:value="true"/>
+    <service android:name="com.heytap.msp.push.service.DataMessageReceivingService" android:exported="true" android:directBootAware="true">
+      <intent-filter>
+        <action android:name="com.heytap.mcs.action.LAUNCH_COMPONENT_VIA_MCS"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </service>
+    <meta-data android:name="sdk_version_vivo" android:value="513"/>
+    <service android:name="com.vivo.push.sdk.service.CommandClientService" android:permission="com.push.permission.UPSTAGESERVICE" android:exported="true"/>
+    <meta-data android:name="local_iv" android:value="MzMsMzQsMzUsMzYsMzcsMzgsMzksNDAsNDEsMzIsMzgsMzcsMzYsMzUsMzQsMzMsI0AzNCwzMiwzMywzNywzMywzNCwzMiwzMywzMywzMywzNCw0MSwzNSwzNSwzMiwzMiwjQDMzLDM0LDM1LDM2LDM3LDM4LDM5LDQwLDQxLDMyLDM4LDM3LDMzLDM1LDM0LDMzLCNAMzQsMzIsMzMsMzcsMzMsMzQsMzIsMzMsMzMsMzMsMzQsNDEsMzUsMzIsMzIsMzI"/>
+    <meta-data android:name="com.vivo.push.support_monitor" android:value="1"/>
+    <receiver android:name="com.meizu.cloud.pushsdk.MzPushSystemReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="com.meizu.flyme.push.intent.PUSH_SYSTEM"/>
+      </intent-filter>
+    </receiver>
+    <service android:name="com.taobao.accs.ChannelService" android:enabled="false" android:exported="false" android:process="@7F1101A8">
+      <intent-filter>
+        <action android:name="com.taobao.accs.intent.action.SERVICE"/>
+      </intent-filter>
+    </service>
+    <service android:name="com.taobao.accs.ChannelService$KernelService" android:enabled="false" android:exported="false" android:process="@7F1101A8"/>
+    <service android:name="com.taobao.accs.internal.AccsJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:enabled="false" android:exported="false" android:process="@7F1101A8"/>
+    <service android:name="com.taobao.accs.data.MsgDistributeService" android:exported="false" android:process="@7F1101A9">
+      <intent-filter>
+        <action android:name="com.taobao.accs.intent.action.RECEIVE"/>
+      </intent-filter>
+    </service>
+    <receiver android:name="com.taobao.accs.ServiceReceiver" android:enabled="false" android:exported="false" android:process="@7F1101A8">
+      <intent-filter>
+        <action android:name="com.taobao.accs.intent.action.COMMAND"/>
+      </intent-filter>
+    </receiver>
+    <receiver android:name="com.huawei.hms.support.api.push.PushMsgReceiver" android:permission="com.midea.ai.appliances.permission.PROCESS_PUSH_MSG" android:exported="true" android:directBootAware="true">
+      <intent-filter>
+        <action android:name="com.huawei.intent.action.PUSH_DELAY_NOTIFY"/>
+        <action android:name="com.huawei.intent.action.PUSH"/>
+      </intent-filter>
+    </receiver>
+    <receiver android:name="com.huawei.hms.support.api.push.PushReceiver" android:permission="com.midea.ai.appliances.permission.PROCESS_PUSH_MSG" android:exported="true" android:directBootAware="true">
+      <intent-filter>
+        <action android:name="com.huawei.android.push.intent.REGISTRATION"/>
+        <action android:name="com.huawei.android.push.intent.RECEIVE"/>
+      </intent-filter>
+    </receiver>
+    <service android:name="com.huawei.hms.support.api.push.service.HmsMsgService" android:enabled="true" android:exported="true" android:process=":pushservice" android:directBootAware="true">
+      <intent-filter>
+        <action android:name="com.huawei.push.msg.NOTIFY_MSG"/>
+        <action android:name="com.huawei.push.msg.PASSBY_MSG"/>
+      </intent-filter>
+    </service>
+    <provider android:name="com.huawei.hms.support.api.push.PushProvider" android:readPermission="com.midea.ai.appliances.permission.PUSH_PROVIDER" android:writePermission="com.midea.ai.appliances.permission.PUSH_WRITE_PROVIDER" android:exported="true" android:authorities="com.midea.ai.appliances.huawei.push.provider"/>
+    <meta-data android:name="com.huawei.hms.client.service.name:push" android:value="push:6.13.0.301"/>
+    <meta-data android:name="com.huawei.hms.min_api_level:push:push" android:value="1"/>
+    <activity android:name="com.huawei.hms.support.api.push.TransActivity" android:exported="false"/>
+    <meta-data android:name="com.hihonor.push.sdk_version" android:value="10.0.13.305"/>
+    <provider android:name="com.huawei.hms.aaid.InitProvider" android:exported="false" android:authorities="com.midea.ai.appliances.aaidinitprovider" android:initOrder="500"/>
+    <meta-data android:name="com.huawei.hms.client.service.name:opendevice" android:value="opendevice:6.13.0.301"/>
+    <meta-data android:name="com.huawei.hms.min_api_level:opendevice:push" android:value="1"/>
+    <meta-data android:name="com.huawei.hms.client.service.name:base" android:value="base:6.13.0.303"/>
+    <meta-data android:name="com.huawei.hms.min_api_level:base:hmscore" android:value="1"/>
+    <meta-data android:name="availableLoaded" android:value="yes"/>
+    <provider android:name="com.huawei.agconnect.core.provider.AGConnectInitializeProvider" android:exported="false" android:authorities="com.midea.ai.appliances.AGCInitializeProvider"/>
+    <service android:name="com.huawei.agconnect.core.ServiceDiscovery" android:exported="false"/>
+    <activity android:theme="@7F12011F" android:name="com.huawei.hms.activity.BridgeActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x40002F84" android:hardwareAccelerated="true">
+      <meta-data android:name="hwc-theme" android:value="androidhwext:style/Theme.Emui.Translucent"/>
+      <meta-data android:name="distractionOptimized" android:value="true"/>
+    </activity>
+    <activity android:name="com.huawei.hms.activity.EnableServiceActivity" android:exported="false" android:configChanges="0x00000DA0"/>
+  </application>
+</manifest>

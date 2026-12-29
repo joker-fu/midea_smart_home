@@ -41,8 +41,6 @@ TOKEN_FALLBACK_TTL = 24 * 3600
 
 from .logger import prefix_logger
 
-from .logger import prefix_logger
-
 _LOGGER = logging.getLogger(__name__)
 _LOGGER = prefix_logger(_LOGGER, "[cloud]")
 

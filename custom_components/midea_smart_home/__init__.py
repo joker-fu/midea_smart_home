@@ -59,8 +59,6 @@ from .device_mapping.cloud_v2 import get_cloud_v2_mapping
 
 from .midea_lib.logger import device_logger, prefix_logger
 
-from .midea_lib.logger import prefix_logger
-
 _LOGGER = logging.getLogger(__name__)
 _LOGGER = prefix_logger(_LOGGER, "[init]")
 
@@ -405,7 +403,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 brand=device_data.get(CONF_BRAND, ""),
             )
 
-            import asyncio
             cloud_stats_coordinator = None
             if stats_supported and cloud_client is not None and _cloud_stats_interval(entry) > 0:
                 cloud_stats_coordinator = MideaCloudStatsCoordinator(
